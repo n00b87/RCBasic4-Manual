@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-
+  
   <title>RCBasic Documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
@@ -27,7 +27,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-
+          
           <a href="../../../../html file/home.html">
             <img src="images/banner.png" style="width: 100%; height: 30%;">
           </a>
@@ -1005,9 +1005,7 @@
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateAnimatedActor"><span class="pre">CreateAnimatedActor()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateOctreeActor"><span class="pre">CreateOctreeActor()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateCubeActor"><span class="pre">CreateCubeActor()</span></a></li>
-<li class="toctree-l2"><a class="reference internal" href="./api/water.html#CreateWaterActor"><span class="pre">CreateWaterActor()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateSphereActor"><span class="pre">CreateSphereActor()</span></a></li>
-<li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateWaterActor"><span class="pre">CreateWaterActor()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateLightActor"><span class="pre">CreateLightActor()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateBillboardActor"><span class="pre">CreateBillboardActor()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actors.html#CreateTerrainActor"><span class="pre">CreateTerrainActor()</span></a></li>
@@ -1063,6 +1061,7 @@
 <li class="toctree-l2"><a class="reference internal" href="./api/actor_animation.html#GetActorBoneScale"><span class="pre">GetActorBoneScale()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actor_animation.html#GetActorBoneRelativeTranform"><span class="pre">GetActorBoneRelativeTranform()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actor_animation.html#GetActorBoneAbsoluteTranform"><span class="pre">GetActorBoneAbsoluteTranform()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_animation.html#UpdateActorAnimation"><span class="pre">UpdateActorAnimation()</span></a></li>
 </ul>
 </li>
 
@@ -1123,6 +1122,34 @@
 <li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#CastRay3D"><span class="pre">CastRay3D()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#CastRay3D_All"><span class="pre">CastRay3D_All()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetRayHit3D"><span class="pre">GetRayHit3D()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorTurnVelocity"><span class="pre">GetActorTurnVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorTurnVelocity"><span class="pre">SetActorTurnVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorFriction"><span class="pre">GetActorFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorFriction"><span class="pre">SetActorFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#ActorHasAniFriction"><span class="pre">ActorHasAniFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorAniFriction"><span class="pre">GetActorAniFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorAniFriction"><span class="pre">SetActorAniFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorRollingFriction"><span class="pre">GetActorRollingFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorRollingFriction"><span class="pre">SetActorRollingFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorSpinningFriction"><span class="pre">GetActorSpinningFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorSpinningFriction"><span class="pre">SetActorSpinningFriction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorContactProcessingThreshold"><span class="pre">GetActorContactProcessingThreshold()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorContactProcessingThreshold"><span class="pre">SetActorContactProcessingThreshold()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorHitFraction"><span class="pre">GetActorHitFraction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorHitFraction"><span class="pre">SetActorHitFraction()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorInterpolationAngularVelocity"><span class="pre">GetActorInterpolationAngularVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorInterpolationAngularVelocity"><span class="pre">SetActorInterpolationAngularVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorInterpolationLinearVelocity"><span class="pre">SetActorInterpolationLinearVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorInterpolationLinearVelocity"><span class="pre">GetActorInterpolationLinearVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorConstraintRefCount"><span class="pre">GetActorConstraintRefCount()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorRestitution"><span class="pre">GetActorRestitution()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorCcdMotionThreshold"><span class="pre">GetActorCcdMotionThreshold()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorCCDSquareMotionThreshold"><span class="pre">GetActorCCDSquareMotionThreshold()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorCCDSweepRadius"><span class="pre">GetActorCCDSweepRadius()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#SetActorCCD"><span class="pre">SetActorCCD()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorContactDamping"><span class="pre">GetActorContactDamping()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorPushVelocity"><span class="pre">GetActorPushVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/actor_physics.html#GetActorPushVelocityInLocalPoint"><span class="pre">GetActorPushVelocityInLocalPoint()</span></a></li>
 </ul>
 </li>
 
@@ -1490,8 +1517,6 @@
 <!-- VEHICLE ACTORS -->
 
 <li class="toctree-l1"><a class="reference internal" href="./api/vehicle.html">Vehicle Actors</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#AddVehicleWheel"><span class="pre">AddVehicleWheel()</span></a></li>
-<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleAxis"><span class="pre">GetVehicleAxis()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleForwardVector"><span class="pre">GetVehicleForwardVector()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleCurrentSpeed"><span class="pre">GetVehicleCurrentSpeed()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelCount"><span class="pre">GetWheelCount()</span></a></li>
@@ -1519,6 +1544,54 @@
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#ResetVehicleSuspension"><span class="pre">ResetVehicleSuspension()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelSteeringValue"><span class="pre">SetWheelSteeringValue()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#ApplyWheelEngineForce"><span class="pre">ApplyWheelEngineForce()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetVehiclePitchControl"><span class="pre">SetVehiclePitchControl()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelConnectionPoint"><span class="pre">SetWheelConnectionPoint()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelDirection"><span class="pre">SetWheelDirection()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelAxel"><span class="pre">SetWheelAxel()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelSuspensionLength"><span class="pre">SetWheelSuspensionLength()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelMaxSuspensionTravel"><span class="pre">SetWheelMaxSuspensionTravel()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelRadius"><span class="pre">SetWheelRadius()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelSuspensionStiffness"><span class="pre">SetWheelSuspensionStiffness()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelDampingCompression"><span class="pre">SetWheelDampingCompression()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelDampingRelaxation"><span class="pre">SetWheelDampingRelaxation()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelFrictionSlip"><span class="pre">SetWheelFrictionSlip()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelRotation"><span class="pre">SetWheelRotation()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelRollInfluence"><span class="pre">SetWheelRollInfluence()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelInverseContactSuspension"><span class="pre">SetWheelInverseContactSuspension()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelSuspensionVelocity"><span class="pre">SetWheelSuspensionVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelActorOffsetTransform"><span class="pre">SetWheelActorOffsetTransform()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelActorOffsetTransform"><span class="pre">GetWheelActorOffsetTransform()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehiclePitchControl"><span class="pre">GetVehiclePitchControl()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#AddVehicleWheel"><span class="pre">AddVehicleWheel()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleAxis"><span class="pre">GetVehicleAxis()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleForwardVector"><span class="pre">GetVehicleForwardVector()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleCurrentSpeed"><span class="pre">GetVehicleCurrentSpeed()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelCount"><span class="pre">GetWheelCount()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetVehicleChassisWorldTransform"><span class="pre">GetVehicleChassisWorldTransform()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelSteeringValue"><span class="pre">GetWheelSteeringValue()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelWorldTransform"><span class="pre">GetWheelWorldTransform()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelConnectionPoint"><span class="pre">GetWheelConnectionPoint()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelDirection"><span class="pre">GetWheelDirection()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelAxel"><span class="pre">GetWheelAxel()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelSuspensionLength"><span class="pre">GetWheelSuspensionLength()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelMaxSuspensionTravel"><span class="pre">GetWheelMaxSuspensionTravel()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelRadius"><span class="pre">GetWheelRadius()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelSuspensionStiffness"><span class="pre">GetWheelSuspensionStiffness()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelDampingCompression"><span class="pre">GetWheelDampingCompression()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelDampingRelaxation"><span class="pre">GetWheelDampingRelaxation()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelFrictionSlip"><span class="pre">GetWheelFrictionSlip()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelRotation"><span class="pre">GetWheelRotation()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelRotationDelta"><span class="pre">GetWheelRotationDelta()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelRotationDelta"><span class="pre">SetWheelRotationDelta()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelEngineForce"><span class="pre">GetWheelEngineForce()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelBrake"><span class="pre">GetWheelBrake()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#WheelIsFront"><span class="pre">WheelIsFront()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelInverseContactSuspension"><span class="pre">GetWheelInverseContactSuspension()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#GetWheelSuspensionVelocity"><span class="pre">GetWheelSuspensionVelocity()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#ResetVehicleSuspension"><span class="pre">ResetVehicleSuspension()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelSteeringValue"><span class="pre">SetWheelSteeringValue()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#ApplyWheelEngineForce"><span class="pre">ApplyWheelEngineForce()</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelBrake"><span class="pre">SetWheelBrake()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetVehiclePitchControl"><span class="pre">SetVehiclePitchControl()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelConnectionPoint"><span class="pre">SetWheelConnectionPoint()</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="./api/vehicle.html#SetWheelDirection"><span class="pre">SetWheelDirection()</span></a></li>
@@ -1871,7 +1944,6 @@ commercial use. See <a class="reference internal" href="guides/license.html"><sp
 <li class="toctree-l1"><a class="reference internal" href="api/materials.html">Materials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/lights.html">Lights</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/terrain.html">Terrain</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api/water.html">Water Actors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/particles.html">Particles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/projector.html">Projector Actors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/vehicle.html">Vehicle Actors</a></li>
@@ -1917,7 +1989,7 @@ commercial use. See <a class="reference internal" href="guides/license.html"><sp
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-
+   
 
 </footer>
         </div>
@@ -1928,7 +2000,7 @@ commercial use. See <a class="reference internal" href="guides/license.html"><sp
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
+  </script> 
 
 </body>
 </html>

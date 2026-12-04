@@ -1007,9 +1007,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateAnimatedActor">CreateAnimatedActor()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateOctreeActor">CreateOctreeActor()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateCubeActor">CreateCubeActor()</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/water.html#CreateWaterActor">CreateWaterActor()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateSphereActor">CreateSphereActor()</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateWaterActor">CreateWaterActor()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateLightActor">CreateLightActor()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateBillboardActor">CreateBillboardActor()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actors.html#CreateTerrainActor">CreateTerrainActor()</a></li>
@@ -1065,6 +1063,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/actor_animation.html#GetActorBoneScale">GetActorBoneScale()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actor_animation.html#GetActorBoneRelativeTranform">GetActorBoneRelativeTranform()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/actor_animation.html#GetActorBoneAbsoluteTranform">GetActorBoneAbsoluteTranform()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/actor_animation.html#UpdateActorAnimation">UpdateActorAnimation()</a></li>
 </ul>
 </li>
 
@@ -1492,8 +1491,6 @@
 <!-- VEHICLE ACTORS -->
 
 <li class="toctree-l1"><a class="reference internal" href="../api/vehicle.html">Vehicle Actors</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#AddVehicleWheel">AddVehicleWheel()</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleAxis">GetVehicleAxis()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleForwardVector">GetVehicleForwardVector()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleCurrentSpeed">GetVehicleCurrentSpeed()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelCount">GetWheelCount()</a></li>
@@ -1521,6 +1518,54 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#ResetVehicleSuspension">ResetVehicleSuspension()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelSteeringValue">SetWheelSteeringValue()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#ApplyWheelEngineForce">ApplyWheelEngineForce()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetVehiclePitchControl">SetVehiclePitchControl()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelConnectionPoint">SetWheelConnectionPoint()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelDirection">SetWheelDirection()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelAxel">SetWheelAxel()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelSuspensionLength">SetWheelSuspensionLength()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelMaxSuspensionTravel">SetWheelMaxSuspensionTravel()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelRadius">SetWheelRadius()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelSuspensionStiffness">SetWheelSuspensionStiffness()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelDampingCompression">SetWheelDampingCompression()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelDampingRelaxation">SetWheelDampingRelaxation()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelFrictionSlip">SetWheelFrictionSlip()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelRotation">SetWheelRotation()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelRollInfluence">SetWheelRollInfluence()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelInverseContactSuspension">SetWheelInverseContactSuspension()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelSuspensionVelocity">SetWheelSuspensionVelocity()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelActorOffsetTransform">SetWheelActorOffsetTransform()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelActorOffsetTransform">GetWheelActorOffsetTransform()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehiclePitchControl">GetVehiclePitchControl()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#AddVehicleWheel">AddVehicleWheel()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleAxis">GetVehicleAxis()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleForwardVector">GetVehicleForwardVector()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleCurrentSpeed">GetVehicleCurrentSpeed()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelCount">GetWheelCount()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetVehicleChassisWorldTransform">GetVehicleChassisWorldTransform()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelSteeringValue">GetWheelSteeringValue()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelWorldTransform">GetWheelWorldTransform()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelConnectionPoint">GetWheelConnectionPoint()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelDirection">GetWheelDirection()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelAxel">GetWheelAxel()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelSuspensionLength">GetWheelSuspensionLength()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelMaxSuspensionTravel">GetWheelMaxSuspensionTravel()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelRadius">GetWheelRadius()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelSuspensionStiffness">GetWheelSuspensionStiffness()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelDampingCompression">GetWheelDampingCompression()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelDampingRelaxation">GetWheelDampingRelaxation()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelFrictionSlip">GetWheelFrictionSlip()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelRotation">GetWheelRotation()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelRotationDelta">GetWheelRotationDelta()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelRotationDelta">SetWheelRotationDelta()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelEngineForce">GetWheelEngineForce()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelBrake">GetWheelBrake()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#WheelIsFront">WheelIsFront()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelInverseContactSuspension">GetWheelInverseContactSuspension()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#GetWheelSuspensionVelocity">GetWheelSuspensionVelocity()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#ResetVehicleSuspension">ResetVehicleSuspension()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelSteeringValue">SetWheelSteeringValue()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#ApplyWheelEngineForce">ApplyWheelEngineForce()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelBrake">SetWheelBrake()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetVehiclePitchControl">SetVehiclePitchControl()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelConnectionPoint">SetWheelConnectionPoint()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/vehicle.html#SetWheelDirection">SetWheelDirection()</a></li>
@@ -2352,6 +2397,330 @@ actor_id will return -1 if there was not a hit at the specified index</li></ul>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="#SetActorShape" title="SetActorShape"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorShape()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorTurnVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorTurnVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, ByRef x, ByRef y, ByRef z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorTurnVelocity" title="Link to this definition"></a></dt>
+<dd><p>Get the turning velocity for an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorTurnVelocity" title="SetActorTurnVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorTurnVelocity()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorTurnVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorTurnVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, x, y, z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorTurnVelocity" title="Link to this definition"></a></dt>
+<dd><p>Set the turning velocity for an actor.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorTurnVelocity" title="GetActorTurnVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorTurnVelocity()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorFriction" title="Link to this definition"></a></dt>
+<dd><p>Returns the current friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorFriction" title="SetActorFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, friction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorFriction" title="Link to this definition"></a></dt>
+<dd><p>Set the friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorFriction" title="GetActorFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="ActorHasAniFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>ActorHasAniFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ActorHasAniFriction" title="Link to this definition"></a></dt>
+<dd><p>Returns true if the actor has anisotropic friction</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorAniFriction" title="GetActorAniFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorAniFriction()</span></code></a>, <a class="reference internal" href="#SetActorAniFriction" title="SetActorAniFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorAniFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorAniFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorAniFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, ByRef x, ByRef y, ByRef z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorAniFriction" title="Link to this definition"></a></dt>
+<dd><p>Get the anisotropic friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorAniFriction" title="SetActorAniFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorAniFriction()</span></code></a>, <a class="reference internal" href="#ActorHasAniFriction" title="ActorHasAniFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">ActorHasAniFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorAniFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorAniFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, x, y, z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorAniFriction" title="Link to this definition"></a></dt>
+<dd><p>Set the anisotropic friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorAniFriction" title="GetActorAniFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorAniFriction()</span></code></a>, <a class="reference internal" href="#ActorHasAniFriction" title="ActorHasAniFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">ActorHasAniFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorRollingFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorRollingFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorRollingFriction" title="Link to this definition"></a></dt>
+<dd><p>Returns the rolling friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorRollingFriction" title="SetActorRollingFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorRollingFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorRollingFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorRollingFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, friction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorRollingFriction" title="Link to this definition"></a></dt>
+<dd><p>Sets the rolling friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorRollingFriction" title="GetActorRollingFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorRollingFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorSpinningFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorSpinningFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorSpinningFriction" title="Link to this definition"></a></dt>
+<dd><p>Returns an actor&#x27;s spinning friction</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorSpinningFriction" title="SetActorSpinningFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorSpinningFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorSpinningFriction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorSpinningFriction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, friction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorSpinningFriction" title="Link to this definition"></a></dt>
+<dd><p>Set the spinning friction on an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorSpinningFriction" title="GetActorSpinningFriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorSpinningFriction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorContactProcessingThreshold">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorContactProcessingThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorContactProcessingThreshold" title="Link to this definition"></a></dt>
+<dd><p>Returns the distance where collision response is no longer checked.
+
+NOTE: A lower threshold can make physics run faster but it could result in objects passing through each other if they are going too fast</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorContactProcessingThreshold" title="SetActorContactProcessingThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorContactProcessingThreshold()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorContactProcessingThreshold">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorContactProcessingThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, cpt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorContactProcessingThreshold" title="Link to this definition"></a></dt>
+<dd><p>Set the distance between this actor and other actor&#x27;s where collision response is no longer checked</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorContactProcessingThreshold" title="GetActorContactProcessingThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorContactProcessingThreshold()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorHitFraction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorHitFraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorHitFraction" title="Link to this definition"></a></dt>
+<dd><p>Returns a number between 0.0 and 1.0 representing the fractional distance of the closest collision</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorHitFraction" title="SetActorHitFraction"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorHitFraction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorHitFraction">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorHitFraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, hit_fraction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorHitFraction" title="Link to this definition"></a></dt>
+<dd><p>Sets the fraction along the travel ray that collisions will be determined on</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">Sets the fraction along the travel ray that collisions will be determined on()</span></code></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorInterpolationAngularVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorInterpolationAngularVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, ByRef x, ByRef y, ByRef z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorInterpolationAngularVelocity" title="Link to this definition"></a></dt>
+<dd><p>Get a transform interpolation that is used to sync rendering with the physics update step
+
+NOTE: This is largely unnecessary unless you are decoupling the physics timestep from the frame rate</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorInterpolationAngularVelocity" title="SetActorInterpolationAngularVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorInterpolationAngularVelocity()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorInterpolationAngularVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorInterpolationAngularVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, x, y, z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorInterpolationAngularVelocity" title="Link to this definition"></a></dt>
+<dd><p>Set a transform interpolation that is used to sync rendering with the physics update step
+
+NOTE: This is largely unnecessary unless you are decoupling the physics timestep from the frame rate</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorInterpolationAngularVelocity" title="GetActorInterpolationAngularVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorInterpolationAngularVelocity()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorInterpolationLinearVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorInterpolationLinearVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, x, y, z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorInterpolationLinearVelocity" title="Link to this definition"></a></dt>
+<dd><p>Set a transform interpolation that is used to sync rendering with the physics update step
+
+NOTE: This is largely unnecessary unless you are decoupling the physics timestep from the frame rate.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorInterpolationLinearVelocity" title="GetActorInterpolationLinearVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorInterpolationLinearVelocity()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorInterpolationLinearVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorInterpolationLinearVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, ByRef x, ByRef y, ByRef z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorInterpolationLinearVelocity" title="Link to this definition"></a></dt>
+<dd><p>Get a transform interpolation that is used to sync rendering with the physics update step
+
+NOTE: This is largely unnecessary unless you are decoupling the physics timestep from the frame rate</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#SetActorInterpolationLinearVelocity" title="SetActorInterpolationLinearVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorInterpolationLinearVelocity()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorConstraintRefCount">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorConstraintRefCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorConstraintRefCount" title="Link to this definition"></a></dt>
+<dd><p>Returns the number of constraints an actor is linked to</p>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorRestitution">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorRestitution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorRestitution" title="Link to this definition"></a></dt>
+<dd><p>Returns an actor&#x27;s restitution value
+
+NOTE: This value determines how bouncy an actor is</p>
+<div class="highlight notranslate">
+<pre><button class="copy-btn" onclick="copyCode(this)"><img src="../_static/js/copy-icon.png" width="16" height="16"></button><div>SetActorRestitution</div></pre></div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorCcdMotionThreshold">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorCcdMotionThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorCcdMotionThreshold" title="Link to this definition"></a></dt>
+<dd><p>Returns the Continuous Collision Detection threshold for an actor
+
+NOTE: This threshold is the minimum distance an object can move before CCD is processed</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorCCDSquareMotionThreshold" title="GetActorCCDSquareMotionThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCCDSquareMotionThreshold()</span></code></a>, <a class="reference internal" href="#GetActorCCDSweepRadius" title="GetActorCCDSweepRadius"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCCDSweepRadius()</span></code></a>, <a class="reference internal" href="#SetActorCCD" title="SetActorCCD"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorCCD()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorCCDSquareMotionThreshold">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorCCDSquareMotionThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorCCDSquareMotionThreshold" title="Link to this definition"></a></dt>
+<dd><p>Returns the squared distance of Continuous Collision Detection threshold for an actor</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorCcdMotionThreshold" title="GetActorCcdMotionThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCcdMotionThreshold()</span></code></a>, <a class="reference internal" href="#GetActorCCDSweepRadius" title="GetActorCCDSweepRadius"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCCDSweepRadius()</span></code></a>, <a class="reference internal" href="#SetActorCCD" title="SetActorCCD"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorCCD()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorCCDSweepRadius">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorCCDSweepRadius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorCCDSweepRadius" title="Link to this definition"></a></dt>
+<dd><p>Returns the distance around an actor to check CCD with</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorCcdMotionThreshold" title="GetActorCcdMotionThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCcdMotionThreshold()</span></code></a>, <a class="reference internal" href="#GetActorCCDSquareMotionThreshold" title="GetActorCCDSquareMotionThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCCDSquareMotionThreshold()</span></code></a>, <a class="reference internal" href="#SetActorCCD" title="SetActorCCD"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorCCD()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="SetActorCCD">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>SetActorCCD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, m_threshold, radius</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetActorCCD" title="Link to this definition"></a></dt>
+<dd><p>Sets the motion threshold and the radius for continuous collision detection for an actor
+
+NOTE: This threshold is the minimum distance an object can move before CCD is processed
+
+NOTE: This is mainly useful for adding extra collision checking to stop fast moving objects</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorCCDSweepRadius" title="GetActorCCDSweepRadius"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCCDSweepRadius()</span></code></a>, <a class="reference internal" href="#GetActorCcdMotionThreshold" title="GetActorCcdMotionThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCcdMotionThreshold()</span></code></a>, <a class="reference internal" href="#GetActorCCDSquareMotionThreshold" title="GetActorCCDSquareMotionThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorCCDSquareMotionThreshold()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorContactDamping">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Function </span>GetActorContactDamping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorContactDamping" title="Link to this definition"></a></dt>
+<dd><p>Returns an actor&#x27;s damping value
+
+Damping: Acts on the velocity level to dissipate relative motion between colliding objects, bringing bouncing or vibrating contacts to rest.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorContactStiffnessAndDamping()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorContactStiffness()</span></code></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorPushVelocity">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorPushVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, ByRef x, ByRef y, ByRef z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorPushVelocity" title="Link to this definition"></a></dt>
+<dd><p>Returns the push velocity for an actor
+
+NOTE: This velocity is based on impulse rather than linear velocity</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorPushVelocity()</span></code>, <a class="reference internal" href="#GetActorPushVelocityInLocalPoint" title="GetActorPushVelocityInLocalPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorPushVelocityInLocalPoint()</span></code></a></p>
+</div>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py function">
+<dt class="sig sig-object py" id="GetActorPushVelocityInLocalPoint">
+<span class="sig-name descname"><span class="pre"><span class="rc_string">Sub </span>GetActorPushVelocityInLocalPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor, rel_x, rel_y, rel_z, ByRef x, ByRef y, ByRef z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GetActorPushVelocityInLocalPoint" title="Link to this definition"></a></dt>
+<dd><p>Gets the push velocity in local coordinates relative to an actor&#x27;s center of mass</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#GetActorPushVelocity" title="GetActorPushVelocity"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetActorPushVelocity()</span></code></a>, <code class="xref py py-func docutils literal notranslate"><span class="pre">SetActorPushVelocity()</span></code></p>
 </div>
 </dd></dl>
 
