@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- RCBasic home (v4.12). Archivo revisado y comentado. -->
+<!-- RCBasic home (v4.13). Archivo revisado y comentado. -->
 
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Home | RCBasic</title>
-    <meta name="description" content="RCBasic 4.12: lenguaje BASIC moderno para crear juegos 2D y 3D.">
+    <meta name="description" content="RCBasic 4.13: lenguaje BASIC moderno para crear juegos 2D y 3D.">
 
     <link rel="stylesheet" href="../css file/style.css">
+    <link rel="stylesheet" href="../css file/theme-anim.css">
+    <script src="../js file/theme.js"></script> <!-- tema claro/oscuro (va en el head para evitar parpadeo) -->
     <link rel="icon" type="image/png" href="../assets/icon/rcbasic.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,12 +24,12 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
-    <script src="../js file/copy-code.js" defer></script> <!-- botón copiar código -->
+    <script src="../js file/copy-code.js" defer></script>
+    <script src="../js file/animations.js" defer></script> <!-- botón copiar código -->
 
   </head>
 
   <body>
-    <a class="skip" href="#main">Skip to content</a> <!-- accesibilidad: saltar al contenido -->
 
     <!-- CABECERA: logo + navegación principal -->
     <header class="header">
@@ -36,10 +38,14 @@
     <a href="home.html"><img src="../assets/banner.png" alt="RCBasic"></a>
     </div>
     <nav class="nav">
-    <a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1730695/rcbasic-v412-released">Download</a>
+    <a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released">Download</a>
     <a href="examples.html">Examples</a>
     <a href="../rcbasic_docs/docs/build/html/index.html">Docs</a>
     <a href="https://rcbasic.freeforums.net/">Community</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme">
+<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
     </nav>
     </div>
     </header>
@@ -85,53 +91,74 @@
     </div>
 
     <div class="hero-content">
-    <h1>Make 2D &amp; 3D games with RCBASIC.</h1>
-    <p>RCBasic is a modern, open source BASIC for games. Simple to learn, fast to ship.</p>
+    <h1>Welcome to the official RCBasic website</h1>
+    <p>Develop your 2D and 3D games.</p>
     <div class="hero-buttons">
-    <a href="download.html" class="btn primary">Download v4.12</a>
+    <a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released" class="btn primary">Download the latest version</a>
     <a href="../rcbasic_docs/docs/build/html/index.html" class="btn secondary">Documentation</a>
     </div>
     </div>
     </section>
 
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="container-body" id="main">
-
-    <!-- NOTICIAS: última versión + videos de YouTube -->
-    <h1 class="title-new">Latest news</h1>
-
-    <!-- POSTER RCBasic 4.12: tarjeta de anuncio de la nueva versión (estilos en style.css, sección POSTER) -->
-    <section class="poster-wrap" aria-label="Anuncio de RCBasic 4.12">
+    <!-- POSTER RCBasic 4.13: tarjeta de anuncio de la nueva versión (estilos en style.css, sección POSTER) -->
+    <section class="poster-wrap" aria-label="Anuncio de RCBasic 4.13">
     <article class="poster">
       <div class="poster-bg" style="background-image:url('../assets/images/Sponza.png')"></div>
       <div class="poster-glow"></div>
       <div class="poster-inner">
         <span class="poster-badge">NEW RELEASE</span>
-        <h2 class="poster-title">RCBasic <em>4.12</em></h2>
-        <p class="poster-sub">Create 2D &amp; 3D games with BASIC. Now with Undo/Redo in Nirvana2D and Serenity3D.</p>
+        <h2 class="poster-title">RCBasic <em>4.13</em></h2>
+        <p class="poster-sub">Create 2D &amp; 3D games with BASIC. A polish release: a reworked mesh tab in Serenity3D and fixes for actor rotation and materials.</p>
         <ul class="poster-feats">
-          <li><b>01 · Undo / Redo</b><span>Nirvana2D &amp; Serenity3D</span></li>
-          <li><b>02 · GPU viewports</b><span>Full acceleration in Nirvana2D</span></li>
-          <li><b>03 · Recent projects</b><span>New menus in both editors</span></li>
-          <li><b>04 · Faster sprites</b><span>Boost with 1,000+ sprites</span></li>
+          <li><b>01 · Mesh tab UI</b><span>Redesigned in Serenity3D</span></li>
+          <li><b>02 · Materials fix</b><span>Now added to created meshes</span></li>
+          <li><b>03 · Rotation fix</b><span>Actors at angles divisible by 180</span></li>
+          <li><b>04 · Text Console</b><span>New example included</span></li>
         </ul>
         <div class="poster-cta">
-          <a class="btn primary" href="download.html">Download v4.12</a>
-          <a class="btn secondary" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1730695/rcbasic-v412-released" target="_blank" rel="noopener">Release notes</a>
+          <a class="btn primary" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released">Download v4.13</a>
+          <a class="btn secondary" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released" target="_blank" rel="noopener">Release notes</a>
         </div>
         <p class="poster-meta">Windows &middot; Linux &middot; Android &nbsp;|&nbsp; Free &amp; open source (zlib)</p>
       </div>
     </article>
     </section>
 
-    <!-- VIDEOS: lista de texto (se quitaron las miniaturas de YouTube) -->
-    <div class="video-list">
-    <h3>Watch &amp; learn</h3>
-    <a class="video-link" href="https://www.youtube.com/watch?v=bGbRNlWV-7M" target="_blank" rel="noopener"><span><b>Introduction to RCBasic v4 graphics</b><em>2D and 3D graphics using code.</em></span><i>↗</i></a>
-    <a class="video-link" href="https://www.youtube.com/watch?v=bj7m40XBl2A" target="_blank" rel="noopener"><span><b>Introduction to Serenity3D</b><em>How to use the 3D editor.</em></span><i>↗</i></a>
-    <a class="video-link" href="https://www.youtube.com/watch?v=J_GNcGp1Zmg" target="_blank" rel="noopener"><span><b>Introduction to Nirvana2D</b><em>How to use the 2D editor.</em></span><i>↗</i></a>
-    </div><br><br>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container-body">
+    <a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released" class="card">
+    <div class="align-img">
+        <!-- <img src="../assets/images/background.png" class="img-back"> -->
+    </div>
+    </a><br>
+
+    <!-- NOTICIAS: última versión + videos de YouTube -->
+    <h1 class="title-new">Latest news</h1>
+    <div class="news-container">
+      <div class="new-version-div">
+        <img src="../assets/images/poster.png" class="img-rc-new" alt="RCBasic">
+        <h2>RCBasic 4.13 is out!</h2>
+        <span>RCBasic v4.13 is a minor release with a few bug fixes and UI improvements to Serenity3D: a redesigned mesh tab and materials that are now correctly added to the meshes you create.</span><br><br>
+        <span>It also fixes the rotation reset for actors whose angle is divisible by 180, and adds a new Text Console example. The Linux build was later updated to include the missing libraries, so it launches on systems without SDL2 installed (for example Linux Mint).</span>
+      </div>
+
+      <div class="new-version-div2">
+      <a href="https://www.youtube.com/watch?v=bGbRNlWV-7M" target="_blank" class="yt-thumb">
+        <img src="https://img.youtube.com/vi/bGbRNlWV-7M/maxresdefault.jpg" alt="Ver video en YouTube" loading="lazy" width="150">
+        <div class="yt-text"><h3>Introduction to RCBasic v4 graphics!</h3><p>In this video, we show you how to easily implement 2D and 3D graphics using code.</p></div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=bj7m40XBl2A" target="_blank" class="yt-thumb">
+        <img src="https://img.youtube.com/vi/bj7m40XBl2A/maxresdefault.jpg" alt="Ver video en YouTube" loading="lazy" width="150">
+        <div class="yt-text"><h3>Introduction to Serenity3D</h3><p>In this video, we show how to use Serenity3D.</p></div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=J_GNcGp1Zmg" target="_blank" class="yt-thumb">
+        <img src="https://img.youtube.com/vi/J_GNcGp1Zmg/maxresdefault.jpg" alt="Ver video en YouTube" loading="lazy" width="150">
+        <div class="yt-text"><h3>Introduction to Nirvana2D</h3><p>In this video, we show you how to easily implement 2D graphics.</p></div>
+      </a>
+    </div>
+    </div><br><br><br>
     <!-- ACERCA DE -->
     <h1>About RCBasic</h1>
 
@@ -142,7 +169,7 @@
     </p>
 
     <p>
-    With <strong>RCBasic v4.12</strong> developers can create desktop games,
+    With <strong>RCBasic v4.13</strong> developers can create desktop games,
     interactive applications, and multimedia programs with minimal setup.
     The language is beginner-friendly but powerful enough for advanced
     projects.
@@ -172,8 +199,21 @@
     <pre class="language-basic"><button class="copy-btn" onclick="copyCode(this)"><img src="../assets/icon/copy-icon.png" width="16" height="16"></button><code><span class='rc_keyword'>OpenWindow</span><span class='rc_symbol'>(</span><span class='rc_string'>"Example"</span><span class='rc_symbol'>,</span> <span class='rc_number'>640</span><span class='rc_symbol'>,</span> <span class='rc_number'>480</span><span class='rc_symbol'>,</span> <span class='rc_key'>FALSE</span><span class='rc_symbol'>,</span> <span class='rc_key'>FALSE</span><span class='rc_symbol'>)</span><br><br>paint_canvas <span class='rc_symbol'>=</span> <span class='rc_keyword'>OpenCanvas</span><span class='rc_symbol'>(</span><span class='rc_number'>640</span><span class='rc_symbol'>,</span> <span class='rc_number'>480</span><span class='rc_symbol'>,</span> <span class='rc_number'>0</span><span class='rc_symbol'>,</span> <span class='rc_number'>0</span><span class='rc_symbol'>,</span> <span class='rc_number'>640</span><span class='rc_symbol'>,</span> <span class='rc_number'>480</span><span class='rc_symbol'>,</span> <span class='rc_number'>1</span><span class='rc_symbol'>)</span><br><br><span class='rc_keyword'>Canvas</span><span class='rc_symbol'>(</span>paint_canvas<span class='rc_symbol'>)</span><br><br><span class='rc_keyword'>Dim</span> x<span class='rc_symbol'>[</span><span class='rc_number'>3</span><span class='rc_symbol'>],</span> y<span class='rc_symbol'>[</span><span class='rc_number'>3</span><span class='rc_symbol'>]</span> <br>x<span class='rc_symbol'>[</span><span class='rc_number'>0</span><span class='rc_symbol'>]</span> <span class='rc_symbol'>=</span> <span class='rc_number'>50</span> <span class='rc_symbol'>:</span> y<span class='rc_symbol'>[</span><span class='rc_number'>0</span><span class='rc_symbol'>]</span> <span class='rc_symbol'>=</span> <span class='rc_number'>50</span> <br>x<span class='rc_symbol'>[</span><span class='rc_number'>1</span><span class='rc_symbol'>]</span> <span class='rc_symbol'>=</span> <span class='rc_number'>90</span> <span class='rc_symbol'>:</span> y<span class='rc_symbol'>[</span><span class='rc_number'>1</span><span class='rc_symbol'>]</span> <span class='rc_symbol'>=</span> <span class='rc_number'>90</span> <br>x<span class='rc_symbol'>[</span><span class='rc_number'>2</span><span class='rc_symbol'>]</span> <span class='rc_symbol'>=</span> <span class='rc_number'>10</span> <span class='rc_symbol'>:</span> y<span class='rc_symbol'>[</span><span class='rc_number'>2</span><span class='rc_symbol'>]</span> <span class='rc_symbol'>=</span> <span class='rc_number'>90</span> <br><br><span class='rc_keyword'>While</span> <span class='rc_keyword'>Not</span> <span class='rc_keyword'>Key</span><span class='rc_symbol'>(</span><span class='rc_key'>K_ESCAPE</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>ClearCanvas</span><span class='rc_symbol'>()</span><br>  <span class='rc_keyword'>SetClearColor</span><span class='rc_symbol'>(</span><span class='rc_keyword'>RGB</span><span class='rc_symbol'>(</span><span class='rc_number'>255</span><span class='rc_symbol'>,</span> <span class='rc_number'>0</span><span class='rc_symbol'>,</span> <span class='rc_number'>0</span><span class='rc_symbol'>))</span><br><br>  <span class='rc_comment'>' ----- [Draw] -----</span><br>  <span class='rc_keyword'>SetColor</span><span class='rc_symbol'>(</span><span class='rc_keyword'>RGB</span><span class='rc_symbol'>(</span><span class='rc_number'>255</span><span class='rc_symbol'>,</span> <span class='rc_number'>0</span><span class='rc_symbol'>,</span> <span class='rc_number'>0</span><span class='rc_symbol'>))</span><br>  <span class='rc_keyword'>Rect</span><span class='rc_symbol'>(</span><span class='rc_number'>100</span><span class='rc_symbol'>,</span> <span class='rc_number'>100</span><span class='rc_symbol'>,</span> <span class='rc_number'>32</span><span class='rc_symbol'>,</span> <span class='rc_number'>32</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>RectFill</span><span class='rc_symbol'>(</span><span class='rc_number'>200</span><span class='rc_symbol'>,</span> <span class='rc_number'>200</span><span class='rc_symbol'>,</span> <span class='rc_number'>32</span><span class='rc_symbol'>,</span> <span class='rc_number'>32</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>Circle</span><span class='rc_symbol'>(</span><span class='rc_number'>100</span><span class='rc_symbol'>,</span> <span class='rc_number'>300</span><span class='rc_symbol'>,</span> <span class='rc_number'>5</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>CircleFill</span><span class='rc_symbol'>(</span><span class='rc_number'>200</span><span class='rc_symbol'>,</span> <span class='rc_number'>300</span><span class='rc_symbol'>,</span> <span class='rc_number'>5</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>Line</span><span class='rc_symbol'>(</span><span class='rc_number'>0</span><span class='rc_symbol'>,</span> <span class='rc_number'>100</span><span class='rc_symbol'>,</span> <span class='rc_number'>100</span><span class='rc_symbol'>,</span> <span class='rc_number'>100</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>Triangle</span><span class='rc_symbol'>(</span><span class='rc_number'>400</span><span class='rc_symbol'>,</span> <span class='rc_number'>300</span><span class='rc_symbol'>,</span> <span class='rc_number'>500</span><span class='rc_symbol'>,</span> <span class='rc_number'>400</span><span class='rc_symbol'>,</span> <span class='rc_number'>350</span><span class='rc_symbol'>,</span> <span class='rc_number'>400</span><span class='rc_symbol'>)</span><br>  <span class='rc_keyword'>Poly</span><span class='rc_symbol'>(</span><span class='rc_number'>3</span><span class='rc_symbol'>,</span> x<span class='rc_symbol'>,</span> y<span class='rc_symbol'>)</span> <span class='rc_comment'>'Draws a triangle</span><br>  <br>    <br>  <span class='rc_comment'>' Update all shape</span><br>  <span class='rc_keyword'>Update</span><span class='rc_symbol'>()</span><br><span class='rc_keyword'>Wend</span></code></pre>
 
     <br>
-    <!-- NOVEDADES: notas oficiales de v4.12 (fuente: itch.io devlog) -->
-    <h2>What’s New in RCBasic v4.12</h2>
+    <!-- NOVEDADES: notas oficiales de v4.13 (fuente: itch.io devlog) -->
+    <h2>What’s New in RCBasic v4.13</h2>
+    <h4>Changes</h4>
+    <ul>
+    <li>Changed the UI of the mesh tab in Serenity3D.</li>
+    <li>Added a Text Console example.</li>
+    </ul>
+    <h4>Bug fixes</h4>
+    <ul>
+    <li>Fixed the rotation reset for actors that have an angle divisible by 180.</li>
+    <li>Fixed materials not being added to meshes created in Serenity3D.</li>
+    <li>Linux build: added the missing libraries so it launches on systems without SDL2 installed.</li>
+    </ul>
+    <details><summary>Previous release: v4.12</summary>
+
     <h4>New features</h4>
     <ul>
     <li>Added UNDO/REDO support to Nirvana2D and Serenity3D.</li>
@@ -188,7 +228,10 @@
     <li>ClearScene() now clears 3D primitives drawn in the scene.</li>
     <li>Fixed a minor issue in the Triangle() function.</li>
     </ul>
+
+    </details>
     <details><summary>Previous release: v4.11</summary>
+
 
     <h4>New features</h4>
     <ul>
@@ -221,8 +264,7 @@
     </p>
 
     <br>
-    <div style="display: flex; justify-content: center;
-      align-items: center;">
+    <div class="video-center">
       <a href="https://www.youtube.com/watch?v=bGbRNlWV-7M" target="_blank">
         <img src="https://img.youtube.com/vi/bGbRNlWV-7M/maxresdefault.jpg" alt="Ver video en YouTube" loading="lazy" width="500">
       </a>
@@ -261,7 +303,7 @@
     <p>RCBasic Studio — Create games and applications easily.</p>
     </div>
 
-
+    
     <div class="social-networks">
       <p>Social networks</p>
       <a href="https://github.com/n00b87/RCBASIC4"><i class="fi fi-brands-github"></i> Github</a>
@@ -275,7 +317,7 @@
       <div class="footer-section">
       <h4>Website</h4>
       <a href="home.html">Home</a>
-      <a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1730695/rcbasic-v412-released">Download</a>
+      <a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released">Download</a>
       <a href="examples.html">Examples</a>
       <a href="../rcbasic_docs/docs/build/html/index.html">Docs</a>
       <a href="https://rcbasic.freeforums.net/">Community</a>

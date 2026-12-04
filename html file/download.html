@@ -8,6 +8,8 @@
 <title>Download | RCBasic</title>
 
 <link rel="stylesheet" href="../css file/style-download.css">
+<link rel="stylesheet" href="../css file/theme-anim.css">
+<script src="../js file/theme.js"></script> <!-- tema claro/oscuro (va en el head para evitar parpadeo) -->
 <link rel="icon" type="image/png" href="../assets/icon/rcbasic.png"> <!-- faltaba el favicon -->
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,6 +32,10 @@
 <a href="examples.html">Examples</a>
 <a href="../rcbasic_docs/docs/build/html/index.html">Docs</a>
 <a href="https://rcbasic.freeforums.net/">Community</a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme">
+<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
 </nav>
 
 </div>
@@ -65,7 +71,7 @@
 
 <div class="download-panel">
 
-<h3>RCBasic Studio v4.12</h3>
+<h3>RCBasic Studio v4.13</h3>
 
 <p>
 Download the latest stable version of RCBasic Studio and start
@@ -74,35 +80,32 @@ creating games and applications today.
 
 <br>
 <div class="download-buttons" style="display: flex; justify-content: center;">
-<a class="download-btn windows" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1730695/rcbasic-v412-released" target="_blank" rel="noopener">
+<a class="download-btn windows" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released" target="_blank" rel="noopener">
 <img src="../assets/icon/windows.png" alt="">
 <span>Download for Windows</span></a>
 
-<a class="download-btn linux" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1730695/rcbasic-v412-released" target="_blank" rel="noopener">
+<a class="download-btn linux" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released" target="_blank" rel="noopener">
 <img src="../assets/icon/linux-platform.png" alt="">
 <span>Download for Linux</span></a>
 
-<a class="download-btn android" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1730695/rcbasic-v412-released" target="_blank" rel="noopener">
+<a class="download-btn android" href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released" target="_blank" rel="noopener">
 <img src="../assets/icon/sdk_img.png" alt="">
 <span>Android Distributable</span></a>
 </div>
 <br>
 
 <div class="release-notes">
-<p>RCBasic v4.12 fixes a few bugs and makes significant improvements to Nirvana2D and Serenity3D.</p>
-<h4>Improvements</h4>
+<p>RCBasic v4.13 is a minor release with a few bug fixes and UI improvements to Serenity3D.</p>
+<h4>Changes</h4>
 <ul>
-<li>UNDO/REDO support in Nirvana2D and Serenity3D.</li>
-<li>Full GPU acceleration for all the viewports in Nirvana2D.</li>
-<li>Menus with a recent project list in Nirvana2D and Serenity3D.</li>
-<li>Rearranged panels in the Serenity3D mesh editor.</li>
-<li>Slight speed boost to sprite rendering (noticeable with 1,000+ sprites).</li>
+<li>Changed the UI of the mesh tab in Serenity3D.</li>
+<li>Added a Text Console example.</li>
 </ul>
 <h4>Bug Fixes</h4>
 <ul>
-<li>Mouse input is ignored when Nirvana2D or Serenity3D are inactive.</li>
-<li>ClearScene() now clears 3D primitives drawn in the scene.</li>
-<li>Fixed a minor issue in Triangle().</li>
+<li>Fixed the rotation reset for actors that have an angle divisible by 180.</li>
+<li>Fixed materials not being added to meshes created in Serenity3D.</li>
+<li>Linux: the build now includes the missing libraries, so it launches on systems without SDL2 installed (e.g. Linux Mint).</li>
 </ul>
 <h4>More versions</h4>
 
@@ -152,5 +155,6 @@ creating games and applications today.
 </div>
 
 </footer>
+<script src="../js file/animations.js" defer></script>
 </body>
 </html>
