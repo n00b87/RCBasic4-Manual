@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCBasic Docs · Editor de bloques</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#fafaf8;--side:#f4f4f0;--tx:#3c3c44;--hd:#18181b;--mut:#7a7a83;--ac:#2f5bea;--ach:#1e44c4;--act:#fff;--bd:#e7e6e1;--sel:#e8edff;--selt:#1e3a8a;--hov:#ecece7;--bad:#dc2626;--ok:#16a34a;--sub:#c2410c;--mono:"JetBrains Mono",Consolas,monospace}
+[data-theme=dark]{--bg:#09090b;--side:#0e0e11;--tx:#c9c9d1;--hd:#f4f4f5;--mut:#8b8b95;--ac:#7c9dff;--ach:#a5bbff;--act:#0d0d0d;--bd:#232327;--sel:#1a1d2b;--selt:#cfdcff;--hov:#15151a;--bad:#f87171;--sub:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.menubar{display:flex;gap:2px;padding:4px 10px;background:var(--side);border-bottom:1px solid var(--bd);font-size:13px;align-items:center}
+.menubar button{border:0;background:none;padding:3px 10px;border-radius:6px;cursor:pointer}.menubar button:hover{background:var(--hov)}
+.menubar b{margin-right:14px;color:var(--hd)}.sp{flex:1}
+.toolbar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--bd)}
+.toolbar h1{margin:0 auto 0 0;font-size:22px;letter-spacing:-.025em;color:var(--hd)}#cnt{font-size:12px;color:var(--mut)}#cnt.warn{color:var(--bad)}
+main{flex:1;display:flex;min-height:0}
+aside{width:236px;background:var(--side);border-right:1px solid var(--bd);display:flex;flex-direction:column}
+aside input{margin:14px 14px 4px;padding:7px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);outline:0}aside input:focus{border-color:var(--ac)}
+.cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:16px 18px 6px}
+#pages{overflow:auto;flex:1;padding-bottom:12px}
+.pg{display:flex;justify-content:space-between;margin:1px 8px;padding:5px 12px;border-radius:8px;cursor:pointer}
+.pg.rm span{text-decoration:line-through;opacity:.5}.zn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.zn input{width:230px;padding:5px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);font:12px var(--mono);color:var(--hd)}.zn input:focus{outline:0;border-color:var(--ac)}
+.pg:hover{background:var(--hov);color:var(--hd)}.pg.on{background:var(--sel);color:var(--selt);font-weight:600}.pg small{color:var(--mut)}.pg i{color:var(--ok);font-style:normal}
+#cv{flex:1;overflow:auto;margin:0 14px 14px;padding:14px;background:var(--side);border:1px solid var(--bd);border-radius:12px;align-content:start}
+.empty{margin:70px auto;max-width:440px;text-align:center;color:var(--mut)}
+.grp{background:var(--bg);border:2px solid var(--bd);border-radius:10px;padding:6px;margin-bottom:10px;display:grid;gap:4px}
+.grp.sel{border-color:var(--ac)}.grp.del{opacity:.5}.grp.del .sg{text-decoration:line-through}
+.row{display:grid;grid-template-columns:84px 1fr auto;gap:6px;align-items:start}
+.lb{font:600 11px var(--mono);letter-spacing:.05em;text-align:center;padding:7px 4px;border-radius:7px;background:var(--sel);color:var(--selt);border:0}
+.lb.Sub{color:var(--sub)}.lb.tg{cursor:pointer}
+.row input,.row textarea{width:100%;padding:6px 10px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);font:13px var(--mono);resize:vertical}
+.row input:focus,.row textarea:focus{outline:0;border-color:var(--ac)}
+.sg{font:500 13px var(--mono);color:var(--hd);padding:6px 4px;word-break:break-word}.ds{display:block;font:12px Inter,sans-serif;color:var(--mut)}
+.ct{display:flex;gap:2px}.ct button{width:26px;height:30px;border:1px solid var(--bd);background:var(--bg);border-radius:6px;cursor:pointer;font-size:11px}
+.ct button:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}.ct button:disabled{opacity:.3;cursor:default}.ct .x:hover:not(:disabled){color:var(--bad);border-color:var(--bad)}
+nav{width:158px;background:var(--side);border-left:1px solid var(--bd);padding:14px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+nav button{padding:7px 10px;border:1px solid var(--bd);background:var(--bg);border-radius:8px;cursor:pointer;font-size:13px;text-align:left}
+nav button:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}nav button:disabled{opacity:.4;cursor:default}
+nav .pri{background:var(--ac);border-color:var(--ac);color:var(--act);font-weight:600;text-align:center}nav .pri:hover:not(:disabled){background:var(--ach);color:var(--act)}
+nav hr{border:0;border-top:1px solid var(--bd);width:100%;margin:4px 0}
+@media(max-width:760px){aside{width:130px}nav{width:116px}.row{grid-template-columns:62px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="menubar"><b>RCBasic Docs</b><button id="m-open">Abrir ZIP</button><button id="m-exp">Exportar</button><span class="sp"></span><button id="m-theme">◐ Tema</button></div>
+<input id="file" type="file" accept=".zip" hidden>
+<div class="toolbar"><h1 id="ttl">Editor de bloques</h1><span id="cnt">Abre el ZIP de la documentación para empezar</span><label class="zn">Nombre del ZIP <input id="zn" value="RCBasic_docs_editado.zip" spellcheck="false"></label></div>
+<main>
+  <aside><input id="q" placeholder="Buscar página…"><div class="cap">API Reference</div><div id="pages"></div></aside>
+  <div id="cv"><div class="empty">Cada función de la documentación es un <b>bloque</b>.<br>Añade, edita, reordena o quita bloques y exporta el ZIP: el menú lateral de todas las páginas se actualiza solo.</div></div>
+  <nav id="nav"></nav>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), HR = '<hr class="docutils" />';
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[c]));
+const ec = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const un = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+const strip = s => un(s.replace(/<[^>]+>/g, '')).replace(/¶/g, '').replace(/\s+/g, ' ').trim();
+const say = (t, bad) => { const m = $('#cnt'); m.textContent = t; m.className = bad ? 'warn' : ''; };
+const SEG = { p: 'TEXTO', code: 'CÓDIGO', html: 'HTML', see: 'SEE ALSO' };
+let zip, base = '', P = {}, cur = null, GR = [], IDX = {};
+
+// ---------- resaltado RCBasic
+const KW = new Set('dim if then else elseif end while wend for to step next do loop until function sub return not and or xor mod select case print goto exit const as redim type byref byval'.split(' '));
+const TOK = /(?<c>'[^\n]*)|(?<s>"[^"\n]*"?)|(?<n>\d+(?:\.\d+)?)|(?<w>[A-Za-z_]\w*)|(?<y>[^\w\s"']+)|(?<x>\s+|\w+)/g;
+function hl(line) {
+  return [...line.matchAll(TOK)].map(m => {
+    const k = Object.keys(m.groups).find(g => m.groups[g] !== undefined), t = m[0];
+    let c = { c: 'rc_comment', s: 'rc_string', n: 'rc_number', y: 'rc_symbol' }[k];
+    if (k === 'w') c = KW.has(t.toLowerCase()) ? 'rc_keyword' : (/^(true|false)$/i.test(t) || /^[A-Z][A-Z0-9]*_[A-Z0-9_]+$/.test(t)) ? 'rc_key' : null;
+    return c ? `<span class='${c}'>${ec(t)}</span>` : ec(t);
+  }).join('');
+}
+
+// ---------- análisis del HTML
+function splitTop(s) {
+  const segs = []; let depth = 0, pos = 0, start = 0, first = null;
+  for (const m of s.matchAll(/<(\/?)(\w+)[^>]*?(\/?)>/g)) {
+    const tag = m[2].toLowerCase();
+    if (['br', 'img', 'hr', 'input', 'meta', 'link'].includes(tag) || m[3]) continue;
+    if (!m[1]) {
+      if (depth === 0) { const lo = s.slice(pos, m.index).trim(); if (lo) segs.push(['html', lo]); start = m.index; first = [tag, m[0]]; }
+      depth++;
+    } else if (depth > 0 && --depth === 0) { segs.push([first[0] + (first[1].includes('highlight') ? '#hl' : ''), s.slice(start, m.index + m[0].length)]); pos = m.index + m[0].length; }
+  }
+  if (s.slice(pos).trim()) segs.push(['html', s.slice(pos).trim()]);
+  return segs.map(([tag, o]) => {
+    if (tag === 'div' && /^<div class="admonition seealso">/.test(o)) { const a = [...o.matchAll(/(?:<a [^>]*?href="([^"]*)"[^>]*>\s*)?<code[^>]*>\s*<span class="pre">([^<]*?)(?:\(\))?<\/span>\s*<\/code>/g)].map(m => m[1] ? (m[1].startsWith('#') ? m[1].slice(1) : m[1]) : m[2]); if (a.length) return { t: 'see', v: a.join(', ') }; }
+    const p = o.match(/^<p[^>]*>([\s\S]*)<\/p>$/i), c = tag === 'div#hl' && o.match(/<pre>[\s\S]*?<div>([\s\S]*)<\/div><\/pre>/);
+    if (tag === 'p' && p) return { t: 'p', v: p[1].trim() };
+    if (c) return { t: 'code', v: c[1].split(/<br\s*\/?>/i).map(l => un(l.replace(/<[^>]+>/g, '')).replace(/\s+$/, '')).join('\n').replace(/\s+$/, '') };
+    return { t: 'html', v: o };
+  });
+}
+const inner = v => { v = v.trim(); return /<\w|&\w+;|&#/.test(v) ? v : esc(v); };
+
+// «See also»: nombres separados por coma. «Nombre» enlaza a la función (en su página si es de otra); «pagina.html#Nombre» se respeta tal cual.
+function seeHtml(v, b) {
+  const links = v.split(',').map(t => t.trim()).filter(Boolean).map(t => {
+    const nm = t.split('#').pop(), pg = IDX[t], known = t.includes('#') || pg || ((P[b.page] || { list: [] }).list.some(x => x.name === t));
+    const href = t.includes('#') ? t : (!pg || pg === b.page) ? '#' + t : `${pg}.html#${t}`, code = `<code class="xref py py-func docutils literal notranslate"><span class="pre">${esc(nm)}()</span></code>`;
+    return known ? `<a class="reference internal" href="${esc(href)}" title="${esc(nm)}">${code}</a>` : code;  // sin destino conocido: solo texto, sin enlace
+  });
+  return links.length ? `<div class="admonition seealso">\n<p class="admonition-title">See also</p>\n<p>${links.join(', ')}</p>\n</div>` : '';
+}
+function blockHtml(b) {
+  const ps = b.params.filter(s => s.trim()).map(s => `<em class="sig-param"><span class="n"><span class="pre">${esc(s.trim())}</span></span></em>`).join(', ');
+  let parts = [];
+  for (const s of b.segs) {
+    if (!s.v.trim()) continue;
+    if (s.t === 'p') parts.push(`<p>${inner(s.v)}</p>`);
+    else if (s.t === 'html') parts.push(s.v.trim());
+    else if (s.t === 'see') parts.push(seeHtml(s.v, b));
+    else parts.push('<div class="highlight notranslate">\n<pre><button class="copy-btn" onclick="copyCode(this)"><img src="../_static/js/copy-icon.png" width="16" height="16"></button><div>' + s.v.replace(/\s+$/, '').split('\n').map(hl).join(' <br>') + '</div></pre></div>');
+  }
+  parts = parts.filter(Boolean);
+  if (!parts.length) parts = ['<p>No description yet.</p>'];
+  const n = esc(b.name);
+  return `<dl class="py function">\n<dt class="sig sig-object py" id="${n}">\n<span class="sig-name descname"><span class="pre"><span class="rc_string">${b.kind} </span>${n}</span></span><span class="sig-paren">(</span>${ps}<span class="sig-paren">)</span><a class="headerlink" href="#${n}" title="Link to this definition"></a></dt>\n<dd>${parts.join('\n')}\n</dd></dl>`;
+}
+function parseBlock(m, i, page) {
+  const dt = m.match(/<dt([^>]*)>([\s\S]*?)<\/dt>/), dd = m.match(/<dd>([\s\S]*)<\/dd><\/dl>$/), sig = strip(dt[2]);
+  const b = { t: 'old', orig: m, oi: i, kind: (dt[2].match(/rc_string">\s*(\w+)/) || [0, 'Function'])[1], id: (dt[1].match(/id="([^"]*)"/) || [0, ''])[1],
+    name: sig.replace(/^(Function|Sub)\s+/, '').split('(')[0].trim(), params: [...dt[2].matchAll(/class="n"><span class="pre">([^<]*)/g)].map(x => strip(x[1])),
+    segs: dd ? splitTop(dd[1]) : [], del: false, open: false, mod: false, page };
+  b.id0 = b.id; b.name0 = b.name; b.snap = blockHtml(b); return b;
+}
+const newBlock = (kind, page) => ({ t: 'new', page, kind, name: '', params: [''], segs: [{ t: 'p', v: '' }, { t: 'code', v: '' }], del: false, open: true, mod: true });
+function parsePage(raw, key) {
+  const ms = [...raw.matchAll(/<dl class="py function">[\s\S]*?<\/dl>/g)].map(m => m[0]);
+  const locked = ms.some(m => m.split('<dl').length !== m.split('</dl>').length);
+  let contig = ms.length > 0 && !locked;
+  if (contig) { let seg = raw.slice(raw.indexOf(ms[0]), raw.lastIndexOf(ms[ms.length - 1]) + ms[ms.length - 1].length); ms.forEach(m => seg = seg.replace(m, '')); contig = !seg.split(HR).join('').trim(); }
+  return { raw, ms, locked, contig, title: (raw.match(/<h1>([^<]*)/) || [0, ''])[1], list: ms.map((m, i) => parseBlock(m, i, key)), sel: -1 };
+}
+
+// ---------- estado y exportación
+const dirty = b => b.t === 'old' && b.mod && blockHtml(b) !== b.snap;
+const changed = p => { if (p.removed) return true; const o = p.list.filter(b => b.t === 'old').map(b => b.oi); return p.list.some(b => b.t === 'new' || b.del || dirty(b)) || o.some((x, i) => i && x < o[i - 1]); };
+function validate() {
+  for (const p of Object.values(P)) for (const b of p.list) {
+    if (p.removed || b.del || !(b.t === 'new' || dirty(b))) continue;
+    if (!/^[A-Za-z_][\w$]*$/.test(b.name)) return `${p.title}: nombre inválido "${b.name}"`;
+    if (p.list.filter(x => !x.del && x.name === b.name).length > 1) return `${p.title}: "${b.name}" está repetido`;
+  }
+}
+function rebuild(p) {
+  let raw = p.raw; const eol = raw.includes('\r\n') ? '\r\n' : '\n', gen = s => s.replace(/\n/g, eol);
+  const out = p.list.filter(b => !b.del), toHtml = b => b.t === 'old' && !dirty(b) ? b.orig : gen(blockHtml(b)), sep = gen('\n\n' + HR + '\n');
+  if (p.contig) {
+    const a = raw.indexOf(p.ms[0]), last = p.ms[p.ms.length - 1], e = raw.lastIndexOf(last) + last.length, hr = raw.slice(e).match(new RegExp('^\\s*' + rx(HR)));
+    return raw.slice(0, a) + out.map(toHtml).join(sep) + (out.length ? gen('\n\n') + HR : '') + raw.slice(e + (hr ? hr[0].length : 0));
+  }
+  for (const b of p.list) {
+    if (b.t !== 'old' || p.locked) continue;
+    const at = raw.indexOf(b.orig); if (at < 0) continue; const end = at + b.orig.length;
+    if (b.del) { const hr = raw.slice(end).match(new RegExp('^\\s*' + rx(HR))); raw = raw.slice(0, at) + raw.slice(end + (hr ? hr[0].length : 0)); }
+    else if (dirty(b)) raw = raw.slice(0, at) + toHtml(b) + raw.slice(end);
+  }
+  const nw = out.filter(b => b.t === 'new');
+  if (nw.length) { const at = raw.lastIndexOf('</section>'); raw = raw.slice(0, at) + nw.map(toHtml).join(sep) + gen('\n\n') + HR + gen('\n') + raw.slice(at); }
+  return raw;
+}
+async function exportZip() {
+  const ops = [];
+  const gone = [];
+  for (const [k, p] of Object.entries(P)) {
+    if (!changed(p)) continue;
+    if (p.removed) { zip.remove(p.file); ops.push([k, 'page']); gone.push(k); continue; }
+    zip.file(p.file, rebuild(p));
+    for (const b of p.list) {
+      if (b.t === 'new') ops.push([k, 'add', b]);
+      else if (p.locked) continue;
+      else if (b.del && b.id0) ops.push([k, 'del', b]);
+      else if (dirty(b) && b.id0 && b.name !== b.name0) ops.push([k, 'ren', b]);
+    }
+  }
+  const rem = {};
+  if (ops.length) for (const n of Object.keys(zip.files).filter(n => n.startsWith(base) && n.endsWith('.html'))) {
+    const s0 = await zip.file(n).async('string'); let s = s0; const eol = s.includes('\r\n') ? '\r\n' : '\n', spans = /toctree-l2"><a[^>]*><span class="pre">/.test(s);
+    for (const [k, op, b] of ops) {
+      const li = (pre, nm, sp) => `<li class="toctree-l2"><a class="reference internal" href="${pre}api/${k}.html#${nm}">${sp ? `<span class="pre">${esc(nm)}()</span>` : esc(nm) + '()'}</a></li>`;
+      if (op === 'page') {   // quitar la página del menú, de las vistas por categoría y del índice general
+        s = s.replace(new RegExp(`(?:<!--[^>]*-->\\s*)?<li class="toctree-l1"><a class="reference internal" href="[^"]*api/${k}\\.html">[^<]*</a>(?:<ul>[\\s\\S]*?</ul>\\s*)?</li>\\s*`, 'g'), '')
+          .replace(new RegExp(`<li class="toctree-l2"><a class="reference internal" href="[^"]*api/${k}\\.html#[^"]*">[\\s\\S]*?</a></li>\\s*`, 'g'), '')
+          .replace(new RegExp(`,\\s*<a href="[^"]*api/${k}\\.html#[^"]*">\\[\\d+\\]</a>`, 'g'), '')
+          .replace(new RegExp(`<li><a href="[^"]*api/${k}\\.html#[^"]*">[^<]*</a>\\s*</li>\\s*`, 'g'), '');
+      }
+      else if (op !== 'add') s = s.replace(new RegExp(`<li class="toctree-l2"><a class="reference internal" href="([^"]*)api/${k}\\.html#${rx(b.id0)}">(<span class="pre">)?${rx(esc(b.name0))}\\(\\)(?:</span>)?</a></li>(\\r?\\n?)`, 'g'),
+        (m, pre, sp, nl) => op === 'del' ? '' : li(pre, b.name, !!sp) + nl);
+      else s = s.replace(new RegExp(`(<li class="toctree-l1"><a class="reference internal" href="((?:\\.\\./|\\./)?)api/${k}\\.html">[^<]*</a><ul>)([\\s\\S]*?)(</ul>)`),
+        (m, a, pre, mid, c) => a + mid + li(pre, b.name, spans) + eol + c);
+    }
+    if (s !== s0) zip.file(n, s);
+    for (const k of gone) { const c = (s.match(new RegExp(`href="(?:[^"]*/)?${k}\\.html[#"]`, 'g')) || []).length; if (c) (rem[k] = rem[k] || []).push(n.split('/').pop() + ' (' + c + ')'); }
+  }
+  gone.forEach(k => { for (const n in IDX) if (IDX[n] === k) delete IDX[n]; });
+  const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = zipName(); a.click();
+  const left = Object.entries(rem).map(([k, f]) => `${k}.html: ${f.slice(0, 3).join(', ')}${f.length > 3 ? '…' : ''}`).join(' · ');
+  say(`Exportado como ${a.download} · ${ops.length} cambios.` + (gone.length ? ` ${gone.length} página(s) eliminada(s).` : '') + (left ? ` Aún quedan enlaces a páginas eliminadas en → ${left}` : '') + ' Abre el ZIP nuevo para seguir editando.');
+}
+
+const zipName = () => { let n = $('#zn').value.trim().replace(/[\\/:*?"<>|]+/g, '_') || 'RCBasic_docs_editado'; return /\.zip$/i.test(n) ? n : n + '.zip'; };
+// ---------- carga
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; say('Leyendo ZIP…');
+  try {
+    zip = await JSZip.loadAsync(f); P = {}; cur = null; IDX = {}; $('#zn').value = f.name.replace(/\.zip$/i, '').replace(/_editado$/, '') + '_editado.zip';
+    const names = Object.keys(zip.files).filter(n => /docs\/build\/html\/api\/[^/]+\.html$/.test(n)).sort();
+    if (!names.length) throw new Error('No encontré docs/build/html/api/*.html');
+    base = names[0].slice(0, names[0].indexOf('build/html/') + 11);
+    const raws = await Promise.all(names.map(n => zip.file(n).async('string')));
+    names.forEach((n, i) => { IDX = IDX; const k = n.split('/').pop().replace('.html', ''); for (const m of raws[i].matchAll(/<dt[^>]*id="([^"]+)"/g)) IDX[m[1]] = k; });
+    raws.forEach(r => { for (const m of r.matchAll(/rc_keyword'>([^<]+)</g)) KW.add(m[1].toLowerCase()); for (const m of r.matchAll(/<dt[^>]*id="([^"]+)"/g)) KW.add(m[1].toLowerCase()); });
+    names.forEach((n, i) => { const k = n.split('/').pop().replace('.html', ''), p = parsePage(raws[i], k); p.file = n; P[k] = p; });
+    cur = Object.keys(P)[0]; say(`${names.length} páginas · ${Object.values(P).reduce((a, p) => a + p.list.length, 0)} funciones`); refresh();
+  } catch (err) { say('Error: ' + err.message, true); }
+};
+$('#m-open').onclick = () => $('#file').click();
+$('#m-exp').onclick = () => doExport();
+$('#m-theme').onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; };
+$('#q').oninput = drawPages;
+function doExport() { if (!zip) return; const err = validate(); if (err) return say(err, true); say('Generando…'); exportZip().catch(e => say('Error: ' + e.message, true)); }
+
+// ---------- interfaz
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const T = b => b.mod = true, sel = () => { const p = P[cur]; return p && p.list[p.sel]; };
+function refresh() { drawPages(); draw(); }
+function drawPages() {
+  const q = $('#q').value.toLowerCase(), box = $('#pages'); box.innerHTML = '';
+  for (const [k, p] of Object.entries(P)) {
+    if (!(k + p.title).toLowerCase().includes(q)) continue;
+    const d = el('div', 'pg' + (k === cur ? ' on' : '') + (p.removed ? ' rm' : ''), `<span>${ec(p.title)}${changed(p) ? ' <i>●</i>' : ''}</span><small>${p.list.filter(b => !b.del).length}</small>`);
+    d.onclick = () => { cur = k; refresh(); }; box.append(d);
+  }
+  const t = Object.values(P).filter(changed).length; $('#b-exp').textContent = 'Exportar ZIP' + (t ? ` (${t})` : '');
+}
+function ctl(items) {
+  const c = el('div', 'ct');
+  for (const [txt, fn, on = true, bad] of items) { const b = el('button', bad ? 'x' : '', txt); b.disabled = !on; b.onclick = ev => { ev.stopPropagation(); fn(); }; c.append(b); }
+  return c;
+}
+function row(g, tag, content, ctls, kind) {
+  const r = el('div', 'row'), l = el('span', 'lb ' + (kind || ''), tag); r.append(l, content); if (ctls) r.append(ctls); g.append(r); return l;
+}
+function field(tag, val, fn, ph) {
+  const e = el(tag); e.value = val; e.placeholder = ph || ''; if (tag === 'textarea') { e.rows = Math.max(2, Math.min(12, val.split('\n').length + Math.floor(val.length / 90))); e.spellcheck = false; }
+  e.oninput = () => fn(e.value); return e;
+}
+function swap(a, i, d, after) { const j = i + d; if (j >= 0 && j < a.length) { [a[i], a[j]] = [a[j], a[i]]; after(j); } }
+
+function draw() {
+  const p = P[cur], cv = $('#cv'); cv.innerHTML = ''; GR = [];
+  if (!p) { cv.append(el('div', 'empty', 'Abre el ZIP de la documentación para empezar.')); return sync(); }
+  $('#ttl').textContent = p.title;
+  if (p.removed) { cv.append(el('div', 'empty', `La página <b>${ec(p.title)}</b> (${p.file.split('/').pop()}) se eliminará al exportar,<br>junto con sus entradas del menú lateral y del índice.<br><br>Pulsa <b>↩ Restaurar página</b> para conservarla.`)); return sync(); }
+  if (!p.list.length) cv.append(el('div', 'empty', 'Esta página no tiene bloques todavía. Usa <b>＋ Function</b> o <b>＋ Sub</b>.'));
+  p.list.forEach((b, i) => {
+    const g = el('div', 'grp' + (i === p.sel ? ' sel' : '') + (b.del ? ' del' : '')); GR.push(g); blockUI(g, p, i, b);
+    g.addEventListener('focusin', () => select(i)); g.addEventListener('mousedown', () => select(i));
+    if (!b.open) g.ondblclick = () => { if (!p.locked && !b.del) { b.open = true; draw(); } };
+    cv.append(g);
+  });
+  sync();
+}
+function select(i) { const p = P[cur]; if (p && p.sel !== i) { p.sel = i; GR.forEach((g, j) => g.classList.toggle('sel', j === i)); sync(); } }
+
+function blockUI(g, p, i, b) {
+  const lockMv = !p.contig && p.list.some(x => x.t === 'old'), canEdit = b.t === 'new' || !p.locked, opened = b.open && canEdit && !b.del;
+  const moved = j => { p.sel = j; refresh(); }, L = p.list;
+  const head = () => {
+    const it = [];
+    if (opened) it.push(['＋', () => { b.params.push(''); T(b); draw(); }]);
+    it.push([opened ? '▾' : '✎', () => { b.open = !b.open; draw(); }, canEdit && !b.del],
+      ['▲', () => swap(L, i, -1, moved), i > 0 && !lockMv], ['▼', () => swap(L, i, 1, moved), i < L.length - 1 && !lockMv]);
+    if (b.t === 'old') it.push([b.del ? '↩' : '✕', () => { b.del = !b.del; refresh(); }, !p.locked, !b.del]);
+    else it.push(['✕', () => { L.splice(i, 1); p.sel = -1; refresh(); }, true, true]);
+    return ctl(it);
+  };
+  if (!opened) {
+    const first = (b.segs.find(s => s.t === 'p') || { v: '' }).v;
+    return row(g, b.kind.toUpperCase(), el('div', 'sg', ec(`${b.kind} ${b.name}(${b.params.join(', ')})`) + (first ? `<span class="ds">${ec(strip(first).slice(0, 140))}</span>` : '')), head(), b.kind);
+  }
+  const lbl = row(g, b.kind.toUpperCase() + ' ⇄', field('input', b.name, v => { b.name = v; T(b); }, 'NombreFuncion$'), head(), b.kind);
+  lbl.classList.add('tg'); lbl.title = 'Cambiar Function / Sub'; lbl.onclick = () => { b.kind = b.kind === 'Sub' ? 'Function' : 'Sub'; T(b); draw(); };
+  const dr = () => { T(b); draw(); };
+  b.params.forEach((s, j) => row(g, 'PARAM', field('input', s, v => { b.params[j] = v; T(b); }, 'parametro'),
+    ctl([['▲', () => swap(b.params, j, -1, dr), j > 0], ['▼', () => swap(b.params, j, 1, dr), j < b.params.length - 1], ['✕', () => { b.params.splice(j, 1); dr(); }, true, true]])));
+  b.segs.forEach((s, j) => row(g, SEG[s.t], field(s.t === 'see' ? 'input' : 'textarea', s.v, v => { s.v = v; T(b); }, { code: 'Ejemplo de código (opcional)', html: '<ul>…</ul>', see: 'SetActorTurnVelocity, canvas.html#OpenCanvas', p: 'Descripción…' }[s.t]),
+    ctl([['▲', () => swap(b.segs, j, -1, dr), j > 0], ['▼', () => swap(b.segs, j, 1, dr), j < b.segs.length - 1], ['✕', () => { b.segs.splice(j, 1); dr(); }, true, true]])));
+}
+
+// ---------- botones de la derecha
+const BTN = [['Function', '＋ Function'], ['Sub', '＋ Sub'], 0, ['param', '＋ Parámetro'], ['p', '＋ Texto'], ['code', '＋ Código'], ['html', '＋ HTML'], ['see', '＋ See also'], 0,
+  ['edit', '✎ Editar'], ['up', '▲ Subir'], ['down', '▼ Bajar'], ['del', '🗑 Quitar'], ['pdel', '🗑 Eliminar página'], 0, ['open', 'Abrir ZIP'], ['exp', 'Exportar ZIP']];
+const NB = {};
+BTN.forEach(x => { if (!x) return $('#nav').append(document.createElement('hr')); const b = el('button', x[0] === 'exp' ? 'pri' : '', x[1]); b.id = 'b-' + x[0]; b.onclick = () => act(x[0]); NB[x[0]] = b; $('#nav').append(b); });
+function sync() {
+  const p = P[cur], s = sel(), lock = p && !p.contig && p.list.some(b => b.t === 'old'), ed = !!s && !s.del && (s.t === 'new' || !p.locked);
+  const on = { Function: !!p, Sub: !!p, param: ed, p: ed, code: ed, html: ed, see: ed, edit: ed, del: !!s && !(s.t === 'old' && p.locked), up: !!s && !lock && p.sel > 0, down: !!s && !lock && p.sel < p.list.length - 1, pdel: !!p, open: true, exp: !!zip };
+  if (p && p.removed) for (const k of Object.keys(on)) if (!['pdel', 'open', 'exp'].includes(k)) on[k] = false;
+  for (const k in NB) NB[k].disabled = !on[k];
+  NB.pdel.textContent = p && p.removed ? '↩ Restaurar página' : '🗑 Eliminar página'; NB.del.textContent = s && s.del ? '↩ Restaurar' : '🗑 Quitar'; NB.edit.textContent = s && s.open ? '▾ Cerrar' : '✎ Editar';
+}
+function act(k) {
+  if (k === 'open') return $('#file').click(); if (k === 'exp') return doExport();
+  const p = P[cur]; if (!p) return;
+  if (k === 'pdel') { if (!p.removed && !confirm(`¿Eliminar la página «${p.title}» (${p.file.split('/').pop()})?\nSe quitará del ZIP y de todos los menús al exportar. Puedes restaurarla antes de exportar.`)) return; p.removed = !p.removed; return refresh(); }
+  const s = sel();
+  if (k === 'Function' || k === 'Sub') { p.list.push(newBlock(k, cur)); p.sel = p.list.length - 1; refresh(); return $('#cv').lastElementChild.scrollIntoView({ behavior: 'smooth' }); }
+  if (!s) return;
+  if (k === 'param') s.params.push(''); else if (['p', 'code', 'html', 'see'].includes(k)) s.segs.push({ t: k, v: '' });
+  if (['param', 'p', 'code', 'html', 'see'].includes(k)) { s.open = true; T(s); return draw(); }
+  if (k === 'edit') { s.open = !s.open; draw(); }
+  else if (k === 'up' || k === 'down') swap(p.list, p.sel, k === 'up' ? -1 : 1, j => { p.sel = j; refresh(); });
+  else if (k === 'del') { if (s.t === 'new') { p.list.splice(p.sel, 1); p.sel = -1; } else s.del = !s.del; refresh(); }
+}
+sync();
+</script>
+</body>
+</html>
