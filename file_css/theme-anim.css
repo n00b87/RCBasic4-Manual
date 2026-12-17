@@ -1,0 +1,167 @@
+/* ============================================================
+   theme-anim.css  ·  RCBasic 4.13
+   1) Tema claro / oscuro  (html[data-theme="light" | "dark"])
+   2) Animaciones (entradas al hacer scroll, hero, póster, botones...)
+   Se carga DESPUÉS de style.css / style-download.css.
+   Todo respeta prefers-reduced-motion.
+   ============================================================ */
+
+/* ---------- 1. TEMA CLARO: solo se redefinen los tokens ---------- */
+html[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --line: #e4e4e7;
+  --text: #09090b;
+  --muted: #62626c;
+  --accent: #2f5fe0;
+  --header-bg: rgba(250, 250, 250, .78);
+  --text-soft: #3f3f46;
+  --line-strong: #c4c4cc;
+  --primary-hover: #27272a;
+  --hero-fade-a: rgba(250, 250, 250, .72);
+  --hero-fade-b: rgba(250, 250, 250, .94);
+  --poster-cell: rgba(255, 255, 255, .7);
+  --icon-filter: invert(1);           /* los iconos PNG son blancos */
+  --c-num: #0f766e; --c-str: #b91c1c; --c-kw: #1d4ed8;
+  --c-com: #6b7280; --c-sym: #a16207; --c-key: #2563eb;
+  color-scheme: light;
+}
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .poster-meta { color: var(--muted); }
+
+/* Transición suave de colores al cambiar de tema (sin View Transitions) */
+html.theme-fade, html.theme-fade * {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease !important;
+}
+/* Con View Transitions: círculo que se expande desde el botón */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: rcThemeReveal .65s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes rcThemeReveal {
+  from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); }
+  to   { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0)); }
+}
+
+/* ---------- Botón de tema ---------- */
+.theme-toggle {
+  position: relative; display: inline-grid; place-items: center; vertical-align: middle;
+  width: 36px; height: 36px; margin-left: 22px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+  transition: color .2s, border-color .2s, transform .35s cubic-bezier(.2, .8, .2, 1), background-color .2s;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); transform: rotate(25deg) scale(1.06); }
+.theme-toggle:active { transform: scale(.92); }
+.theme-toggle svg { grid-area: 1 / 1; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+/* en oscuro se ve el sol (pulsar = ir a claro); en claro se ve la luna */
+.theme-toggle .icon-sun  { opacity: 1; transform: none; }
+.theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(.3); }
+html[data-theme="light"] .theme-toggle .icon-sun  { opacity: 0; transform: rotate(90deg) scale(.3); }
+html[data-theme="light"] .theme-toggle .icon-moon { opacity: 1; transform: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.video-center { display: flex; justify-content: center; align-items: center; }
+
+/* ---------- 2. ANIMACIONES ---------- */
+@keyframes rcFadeUp  { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes rcFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rcHeaderIn{ from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes rcFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes rcShimmer { to { background-position: -200% 0; } }
+@keyframes rcGrid    { to { background-position: 48px 48px; } }
+@keyframes rcPulse   { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes rcWiggle  { 0%, 100% { transform: none; } 25% { transform: rotate(-12deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
+
+body { animation: rcFadeIn .5s ease both; }
+
+/* Barra de progreso de lectura */
+.scroll-progress { position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 200; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), #9b7bff); }
+
+/* Cabecera: entra desde arriba y se compacta al hacer scroll */
+.header { animation: rcHeaderIn .6s cubic-bezier(.2, .7, .2, 1) both;
+  transition: padding .25s ease, box-shadow .25s ease, background-color .4s ease, border-color .4s ease; }
+.header.scrolled { padding-top: 9px; padding-bottom: 9px; box-shadow: 0 10px 30px -22px rgba(0, 0, 0, .55); }
+.nav a { position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+
+/* Hero: texto escalonado + zoom lento (Ken Burns) en las capturas */
+.hero h1, .hero p, .hero-buttons { animation: rcFadeUp .85s cubic-bezier(.2, .7, .2, 1) both; }
+.hero h1 { animation-delay: .1s; }
+.hero p  { animation-delay: .25s; }
+.hero-buttons { animation-delay: .4s; }
+.hero-content { animation: none; }
+.slide img { transform: scale(1); transition: transform 10s ease-out; }
+.slide.active img { transform: scale(1.1); }
+
+/* Botones: destello al pasar el ratón */
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--accent) 40%, transparent) 50%, transparent 70%);
+  transition: transform .7s ease; }
+.btn:hover::after { transform: translateX(120%); }
+.btn:active { transform: scale(.97); }
+
+/* Póster 4.13: rejilla que se desplaza, brillo que sigue al cursor, badge que late */
+.poster { isolation: isolate; }
+.poster::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 85% 0%, #000, transparent 72%);
+          mask-image: radial-gradient(ellipse 75% 85% at 85% 0%, #000, transparent 72%);
+  animation: rcGrid 26s linear infinite; }
+.poster-glow { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 85%) var(--my, 0%), rgba(91, 140, 255, .18), transparent 62%);
+  background: radial-gradient(520px circle at var(--mx, 85%) var(--my, 0%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%); }
+.poster-badge::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 9px; vertical-align: middle;
+  border-radius: 50%; background: var(--accent); animation: rcPulse 2s ease-out infinite; }
+.poster-title em { background: linear-gradient(100deg, var(--accent) 20%, #9b7bff 45%, var(--accent) 70%); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: rcShimmer 5s linear infinite; }
+.poster-feats li { transition: background-color .3s ease; }
+.poster-feats li:hover { background: color-mix(in srgb, var(--accent) 9%, var(--poster-cell)); }
+.poster-feats b { transition: transform .3s ease, color .3s ease; }
+.poster-feats li:hover b { transform: translateX(4px); color: var(--accent); }
+
+/* Iconos de documentación y logo open source: flotan suavemente */
+.icons-skill a { display: block; animation: rcFloat 5s ease-in-out infinite; }
+.icons-skill a:nth-child(2) { animation-delay: .5s; }
+.icons-skill a:nth-child(3) { animation-delay: 1s; }
+.icons-skill a:nth-child(4) { animation-delay: 1.5s; }
+.container-open-source { animation: rcFloat 7s ease-in-out infinite; }
+.yt-thumb img { transition: transform .35s ease, opacity .2s; }
+.yt-thumb:hover img { transform: translateY(-3px) scale(1.03); }
+.new-version-div img.img-rc-new { transition: transform .5s ease; }
+.new-version-div:hover img.img-rc-new { transform: scale(1.015); }
+.footer-section a, .social-networks a { transition: color .2s, transform .2s; }
+.footer-section a:hover, .social-networks a:hover { transform: translateX(4px); }
+.copy-btn:active { transform: scale(.9); }
+
+/* Descargas: icono que se agita */
+.download-btn:hover img { animation: rcWiggle .5s ease; }
+.download-panel { transition: border-color .3s, box-shadow .3s; }
+.download-panel:hover { border-color: var(--line-strong); box-shadow: 0 18px 50px -30px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* Ejemplos: tarjetas con inclinación 3D (la fija theme-anim.js) y zoom de la captura */
+.card-ex > div, .card-ex:hover > div {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform .25s ease-out, border-color .2s, box-shadow .3s; }
+.card-ex:hover { --lift: -4px; }
+.card-ex:hover > div { box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--accent) 70%, transparent); }
+.card-ex img { transition: transform .6s ease; }
+.card-ex:hover img { transform: scale(1.07); }
+
+/* Aparición al hacer scroll (theme-anim.js añade .is-visible). Sin JS todo se ve. */
+html.js:not(.no-anim) :is(
+  .container-body > h1, .container-body > h2, .container-body > h3, .container-body > p, .container-body > ul,
+  .container-body > pre, .container-body > details, .container-body > .tool, .container-body > .icons-skill,
+  .container-body > .video-center, .poster, .poster-feats li, .new-version-div, .yt-thumb, .download-panel,
+  .preview, .card-ex, .footer-container > *
+):not(.is-visible) { opacity: 0; }
+html.js:not(.no-anim) .is-visible { animation: rcFadeUp .75s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; }
+
+@media (max-width: 800px) { .theme-toggle { margin-left: 12px; width: 32px; height: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { transition: none; }
+  html.js:not(.no-anim) :is(.container-body > h1, .container-body > h2, .poster, .card-ex, .yt-thumb):not(.is-visible) { opacity: 1; }
+}
