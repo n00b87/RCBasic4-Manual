@@ -1,3 +1,7 @@
+# keywords.py - Listas de palabras para el resaltado de sintaxis de RCBasic.
+#   kw   -> funciones y palabras reservadas (clase CSS rc_keyword)
+#   keys -> constantes (K_ESCAPE, TRUE, ...)   (clase CSS rc_key)
+# Nota: hay duplicados; los scripts los eliminan con dict.fromkeys().
 kw = [
 "If", "Return", "Print",
 "For", "Next", "While",
@@ -21,7 +25,7 @@ kw = [
 "SetMaterialLighting", "LoadImage", "SetMaterialTexture",
 "SetActorSolid", "SetGravity3D", "CreatePlaneMesh",
 "CreateOctreeActor", "SetMaterialType", "SetActorMaterial",
-"SetActorShape", "SetActorLinearVelocityLocal", " SetActorLinearVelocityWorld",
+"SetActorShape", "SetActorLinearVelocityLocal", "SetActorLinearVelocityWorld",
 "SetCameraPosition", "SetCameraRotation", "CreateSprite",
 "SetSpriteAnimationFrame", "SetSpriteAnimation", "SetSpriteSolid",
 "SetGravity2D", "SetSpritePosition", "SetSpriteType",

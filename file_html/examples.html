@@ -8,11 +8,12 @@
 <title>Examples | RCBasic</title>
 
 <link rel="stylesheet" href="../file_css/style-download.css">
-<link rel="stylesheet" href="../file_css/theme-anim.css">
-<script src="../file_js/theme.js"></script> <!-- tema claro/oscuro (va en el head para evitar parpadeo) -->
+<link rel="stylesheet" href="../file_css/theme-anim.css?v=3">
+<script src="../file_js/theme.js?v=3"></script> <!-- tema claro/oscuro (va en el head para evitar parpadeo) -->
 <link rel="icon" type="image/png" href="../assets/icon/rcbasic.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../file_js/site.js" defer></script>
 </head>
 
 
@@ -28,7 +29,7 @@
 
 <nav class="nav">
 	<a href="home.html">Home</a>
-	<a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released">Download</a>
+	<a data-download href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v414-released">Download</a>
 	<a href="../rcbasic_docs/docs/build/html/index.html">Docs</a>
 	<a href="https://rcbasic.freeforums.net/">Community</a>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme">
@@ -44,76 +45,145 @@
 
 <h1>Examples of RCBasic</h1>
 
-<!-- GRID DE EJEMPLOS: cada tarjeta = captura + nombre + zip -->
+<!-- GRID DE EJEMPLOS: cada tarjeta = captura + nombre + botón Play -->
 <div class="examples-grid">
-	<div class="card-ex">
-		<div><img src="../example_img/Sprite Test.png" alt="Sprite Test" loading="lazy"><p>Sprite Test</p> <a class="btn" href="../assets_example/Sprite_Test.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Boundary Check.png" alt="Boundary Check" loading="lazy"><p>Boundary Check</p> <a class="btn" href="../assets_example/Boundary_Check.zip" download>Download</a></div>
-		
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Demo Beast.png" alt="Demo Beast" loading="lazy"><p>Demo Beast</p> <a class="btn" href="../assets_example/Beast_Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Composite Demo.png" alt="Composite Demo" loading="lazy"><p>Composite Demo</p> <a class="btn" href="../assets_example/Composite_Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Tiling Demo.png" alt="Tiling Demo" loading="lazy"><p>Tiling Demo</p> <a class="btn" href="../assets_example/Tiling.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/3D Constraint Demo.png" alt="3D Constraint Demo" loading="lazy"><p>3D Constraint Demo</p> <a class="btn" href="../assets_example/Constraint.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Custom Rendering Stages.png" alt="Custom Rendering Stages" loading="lazy"><p>Custom Rendering Stages</p> <a class="btn" href="../assets_example/Custom%20Rendering.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Gold Waves Wired.png" alt="Gold Waves Wired" loading="lazy"><p>Gold Waves Wired</p> <a class="btn" href="../assets_example/Gold_Waves.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Simple 3D Game.png" alt="Simple 3D Game" loading="lazy"><p>Simple 3D Game</p> <a class="btn" href="../assets_example/Intro_To_3D.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Vehicle Demo.png" alt="Vehicle Demo" loading="lazy"><p>Vehicle Demo</p> <a class="btn" href="../assets_example/Vehicle_Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Joint 2D Demo.png" alt="Joint 2D Demo" loading="lazy"><p>Joint 2D Demo</p> <a class="btn" href="../assets_example/Joint2D%20Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Joystick Test.png" alt="Joystick Test" loading="lazy"><p>Joystick Test</p> <a class="btn" href="../assets_example/Joystick.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Keyboard and Mouse.png" alt="Keyboard and Mouse" loading="lazy"><p>Keyboard and Mouse</p> <a class="btn" href="../assets_example/Keyboard_and_Mouse.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/2D Platformer Demo.png" alt="2D Platformer Demo" loading="lazy"><p>2D Platformer Demo</p> <a class="btn" href="../assets_example/Nirvana_Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Isometric Demo.png" alt="Isometric Demo" loading="lazy"><p>Isometric Demo</p> <a class="btn" href="../assets_example/Nirvana_Demo2.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Projector Test.png" alt="Projector Test" loading="lazy"><p>Projector Test</p> <a class="btn" href="../assets_example/Projector_Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/House 3D.png" alt="House 3D" loading="lazy"><p>House 3D</p> <a class="btn" href="../assets_example/Serenity_Demo.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Sponza.png" alt="Sponza" loading="lazy"><p>Sponza</p> <a class="btn" href="../assets_example/Serenity_Demo2.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Platformer 3D.png" alt="Simple 3D Platformer" loading="lazy"><p>Simple 3D Platformer</p> <a class="btn" href="../assets_example/Simple_3D_Platformer.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Sound Demo.png" alt="Sound Demo" loading="lazy"><p>Sound Demo</p> <a class="btn" href="../assets_example/Sound.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Spinning Around Axis.png" alt="Spinning Around Axis" loading="lazy"><p>Spinning Around Axis</p> <a class="btn" href="../assets_example/Spinning_Axis.zip" download>Download</a></div>
-	</div>
-	<div class="card-ex">
-		<div><img src="../example_img/Video Player Example.png" alt="Video Player Example" loading="lazy"><p>Video Player Example</p> <a class="btn" href="../assets_example/Video_Playback.zip" download>Download</a></div>
-	</div>
+<div class="card-ex"><div>
+<img src="../example_img/Anim8or Demo.png" alt="Anim8or Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Anim8or_Demo.png'">
+<p>Anim8or Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Anim8or_Demo/Anim8or_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/BSP Map Demo.png" alt="BSP Map Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/BSP_Map_Demo.png'">
+<p>BSP Map Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/BSP_Map_Demo/BSP_Map_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Ball Bounce.png" alt="Ball Bounce" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Ball_Bounce.png'">
+<p>Ball Bounce</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Ball_Bounce/Ball_Bounce.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Beast Demo.png" alt="Beast Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Beast_Demo.png'">
+<p>Beast Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Beast_Demo/Beast_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Boundary Check.png" alt="Boundary Check" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Boundary_Check.png'">
+<p>Boundary Check</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Boundary_Check/Boundary_Check.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Composite Demo.png" alt="Composite Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Composite_Demo.png'">
+<p>Composite Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Composite_Demo/Composite_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Constraint Demo.png" alt="Constraint Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Constraint_Demo.png'">
+<p>Constraint Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Constraint_Demo/Constraint_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/FX Material Demo.png" alt="FX Material Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/FX_Material_Demo.png'">
+<p>FX Material Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/FX_Material_Demo/FX_Material_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Falling Blocks.png" alt="Falling Blocks" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Falling_Blocks.png'">
+<p>Falling Blocks</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Falling_Blocks/Falling_Blocks.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Gold Waves WireFrame.png" alt="Gold Waves WireFrame" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Gold_Waves_WireFrame.png'">
+<p>Gold Waves WireFrame</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Gold_Waves_WireFrame/Gold_Waves_WireFrame.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Intro To 3D.png" alt="Intro To 3D" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Intro_To_3D.png'">
+<p>Intro To 3D</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Intro_To_3D/Intro_To_3D.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Joint2D Demo.png" alt="Joint2D Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Joint2D_Demo.png'">
+<p>Joint2D Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Joint2D_Demo/Joint2D_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Joystick.png" alt="Joystick" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Joystick.png'">
+<p>Joystick</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Joystick/Joystick.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Keyboard and Mouse.png" alt="Keyboard and Mouse" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Keyboard_and_Mouse.png'">
+<p>Keyboard and Mouse</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Keyboard_and_Mouse/Keyboard_and_Mouse.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Lighting Demo.png" alt="Lighting Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Lighting_Demo.png'">
+<p>Lighting Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Lighting_Demo/Lighting_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Nirvana Demo.png" alt="Nirvana Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Nirvana_Demo.png'">
+<p>Nirvana Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Nirvana_Demo/Nirvana_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Nirvana Demo2.png" alt="Nirvana Demo2" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Nirvana_Demo2.png'">
+<p>Nirvana Demo2</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Nirvana_Demo2/Nirvana_Demo2.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Nirvana Platform Game.png" alt="Nirvana Platform Game" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Nirvana_Platform_Game.png'">
+<p>Nirvana Platform Game</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Nirvana_Platform_Game/Nirvana_Platform_Game.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Projector Demo.png" alt="Projector Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Projector_Demo.png'">
+<p>Projector Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Projector_Demo/Projector_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Serenity Demo2.png" alt="Serenity Demo2" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Serenity_Demo2.png'">
+<p>Serenity Demo2</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Serenity_Demo2/Serenity_Demo2.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Serenity Demo3.png" alt="Serenity Demo3" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Serenity_Demo3.png'">
+<p>Serenity Demo3</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Serenity_Demo3/Serenity_Demo3.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Spinning Axis.png" alt="Spinning Axis" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Spinning_Axis.png'">
+<p>Spinning Axis</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Spinning_Axis/Spinning_Axis.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Sprite Shapes.png" alt="Sprite Shapes" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Sprite_Shapes.png'">
+<p>Sprite Shapes</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Sprite_Shapes/Sprite_Shapes.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Sprite Test.png" alt="Sprite Test" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Sprite_Test.png'">
+<p>Sprite Test</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Sprite_Test/Sprite_Test.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Text Console.png" alt="Text Console" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Text_Console.png'">
+<p>Text Console</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Text_Console/Text_Console.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Tiling.png" alt="Tiling" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Tiling.png'">
+<p>Tiling</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Tiling/Tiling.html" target="_blank" rel="noopener">Play</a>
+</div></div>
+<div class="card-ex"><div>
+<img src="../example_img/Vehicle Demo.png" alt="Vehicle Demo" loading="lazy" onerror="this.onerror=null;this.src='../example_img/Vehicle_Demo.png'">
+<p>Vehicle Demo</p>
+<a class="btn" href="https://www.rcbasic.com/examples/Vehicle_Demo/Vehicle_Demo.html" target="_blank" rel="noopener">Play</a>
+</div></div>
 </div>
+
 </main>
 
 <footer class="footer">
@@ -130,7 +200,7 @@
 <div class="footer-section">
 <h4>Website</h4>
 <a href="home.html">Home</a>
-<a href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1827618/rcbasic-v413-released">Download</a>
+<a data-download href="https://n00bcode.itch.io/rcbasic-basic-programming-language-for-games/devlog/1928961/rcbasic-v414">Download</a>
 <a href="examples.html">Examples</a>
 <a href="../rcbasic_docs/docs/build/html/index.html">Docs</a>
 <a href="https://rcbasic.freeforums.net/">Community</a>
@@ -145,6 +215,7 @@
 </div>
 
 </footer>
-<script src="../file_js/animations.js" defer></script>
+<script src="../file_js/animations.js?v=3" defer></script>
+<script src="../file_js/version-links.js" defer></script>
 </body>
 </html>

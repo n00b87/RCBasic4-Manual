@@ -29,18 +29,6 @@ html[data-theme="light"] {
 html[data-theme="light"] .footer-bottom,
 html[data-theme="light"] .poster-meta { color: var(--muted); }
 
-/* Transición suave de colores al cambiar de tema (sin View Transitions) */
-html.theme-fade, html.theme-fade * {
-  transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease !important;
-}
-/* Con View Transitions: círculo que se expande desde el botón */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: rcThemeReveal .65s cubic-bezier(.4, 0, .2, 1) both; }
-@keyframes rcThemeReveal {
-  from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); }
-  to   { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0)); }
-}
-
 /* ---------- Botón de tema ---------- */
 .theme-toggle {
   position: relative; display: inline-grid; place-items: center; vertical-align: middle;
@@ -165,3 +153,21 @@ html.js:not(.no-anim) .is-visible { animation: rcFadeUp .75s cubic-bezier(.2, .7
   .scroll-progress { transition: none; }
   html.js:not(.no-anim) :is(.container-body > h1, .container-body > h2, .poster, .card-ex, .yt-thumb):not(.is-visible) { opacity: 1; }
 }
+
+.lang-select{background:transparent;color:inherit;border:1px solid var(--border,#8886);border-radius:6px;padding:4px 6px;font:inherit}
+.lang-select option{color:#000}
+.examples-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.example-play{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid #8884;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.example-play:hover,.example-play:focus-visible{border-color:#5b83ff}
+.example-play img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.example-play span{color:#5b83ff;font-weight:600}
+.player{width:min(960px,96vw);height:min(720px,90vh);padding:0;border:1px solid #8886;border-radius:12px;background:#111;color:#eee}
+.player[open]{display:flex;flex-direction:column}
+.player::backdrop{background:#000c}
+.player-bar{display:flex;gap:12px;align-items:center;padding:8px 12px}
+.player-bar strong{margin-right:auto}
+.player-bar a{color:#9db6ff}
+.player p{padding:24px;margin:0}
+.player iframe{flex:1;border:0;width:100%}
+
+.whats-new summary{cursor:pointer;font-size:1.3rem;font-weight:600;margin:24px 0 12px}

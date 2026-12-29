@@ -7,12 +7,13 @@
 
 <title>Download | RCBasic</title>
 
-<link rel="stylesheet" href="../css file/style-download.css">
-<link rel="stylesheet" href="../css file/theme-anim.css">
-<script src="../js file/theme.js"></script> <!-- tema claro/oscuro (va en el head para evitar parpadeo) -->
+<link rel="stylesheet" href="../file_css/style-download.css">
+<link rel="stylesheet" href="../file_css/theme-anim.css?v=2">
+<script src="../file_js/theme.js"></script> <!-- tema claro/oscuro (va en el head para evitar parpadeo) -->
 <link rel="icon" type="image/png" href="../assets/icon/rcbasic.png"> <!-- faltaba el favicon -->
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../file_js/site.js" defer></script>
 </head>
 
 
@@ -57,7 +58,7 @@
 
 <div class="preview">
 
-<img src="../assets/images/act.png" class="box-image" alt="RCBasic Studio">
+<img src="../assets/images/act.webp" class="box-image" alt="RCBasic Studio">
 
 </div>
 
@@ -95,14 +96,14 @@ creating games and applications today.
 <br>
 
 <div class="release-notes">
-<p>RCBasic v4.13 is a minor release with a few bug fixes and UI improvements to Serenity3D.</p>
+<p data-r="summary">RCBasic v4.13 is a minor release with a few bug fixes and UI improvements to Serenity3D.</p>
 <h4>Changes</h4>
-<ul>
+<ul data-r="changes">
 <li>Changed the UI of the mesh tab in Serenity3D.</li>
 <li>Added a Text Console example.</li>
 </ul>
 <h4>Bug Fixes</h4>
-<ul>
+<ul data-r="fixes">
 <li>Fixed the rotation reset for actors that have an angle divisible by 180.</li>
 <li>Fixed materials not being added to meshes created in Serenity3D.</li>
 <li>Linux: the build now includes the missing libraries, so it launches on systems without SDL2 installed (e.g. Linux Mint).</li>
@@ -155,6 +156,6 @@ creating games and applications today.
 </div>
 
 </footer>
-<script src="../js file/animations.js" defer></script>
+<script src="../file_js/animations.js" defer></script>
 </body>
 </html>

@@ -25,20 +25,18 @@
     btn.title = light ? "Switch to dark theme" : "Switch to light theme";
   }
 
-  // Cambia de tema: círculo expansivo (View Transitions) o fundido suave como plan B
-  function applyTheme(next, x, y) {
-    function run() { root.setAttribute("data-theme", next); syncButton(); }
-    if (document.startViewTransition && !reduce) {
-      root.style.setProperty("--tx", x + "px");
-      root.style.setProperty("--ty", y + "px");
-      document.startViewTransition(run);
-    } else {
-      if (!reduce) {
-        root.classList.add("theme-fade");
-        setTimeout(function () { root.classList.remove("theme-fade"); }, 500);
-      }
-      run();
-    }
+  // Cambia de tema al instante y desvanece encima un velo del color anterior.
+  // Solo se anima la opacidad de un elemento, así que no da tirones.
+  function applyTheme(next) {
+    var old = getComputedStyle(document.body).backgroundColor;
+    root.setAttribute("data-theme", next);
+    syncButton();
+    var veil = document.createElement("div");
+    if (!veil.animate) return;
+    veil.style.cssText = "position:fixed;inset:0;z-index:9999;pointer-events:none;background:" + old;
+    document.body.appendChild(veil);
+    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out" })
+      .onfinish = function () { veil.remove(); };
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -48,8 +46,7 @@
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       try { localStorage.setItem(KEY, next); } catch (e) {}
-      var r = btn.getBoundingClientRect();
-      applyTheme(next, r.left + r.width / 2, r.top + r.height / 2);
+      applyTheme(next);
     });
   });
 

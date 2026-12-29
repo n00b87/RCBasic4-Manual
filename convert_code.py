@@ -1,3 +1,7 @@
+"""convert_code.py - Convierte código RCBasic en HTML resaltado (<span class='rc_*'>).
+Pega el código en el editor, pulsa "Convert to HTML" y el resultado se copia al portapapeles.
+Las clases rc_* están definidas en style.css (sección SYNTAX HIGHLIGHT).
+"""
 import tkinter as tk
 from tkinter.scrolledtext import ScrolledText
 import re
@@ -11,7 +15,11 @@ class CodeHighlighter:
         self.root = tk.Tk()
         self.root.title("RCBasic Code → HTML Converter")
         self.root.geometry("900x600")
-        self.root.state("zoomed")
+        # "zoomed" solo existe en Windows; en Linux lanzaba TclError
+        try:
+            self.root.state("zoomed")
+        except tk.TclError:
+            pass
 
         # editor
         self.editor = ScrolledText(self.root, font=("Consolas",12), bg="#2d3335", fg="white", insertbackground="white")
@@ -24,20 +32,22 @@ class CodeHighlighter:
         self.output = ScrolledText(self.root, height=10)
         self.output.pack(fill="x")
 
-        self.keywords = keywords.kw
-
-        self.keys = keywords.keys
+        # sin duplicados, escapados y de mayor a menor longitud (para que "End If" gane a "End")
+        self.keywords = sorted(dict.fromkeys(k.strip() for k in keywords.kw), key=len, reverse=True)
+        self.keys = sorted(dict.fromkeys(k.strip() for k in keywords.keys), key=len, reverse=True)
+        kw_re  = "|".join(re.escape(k) for k in self.keywords)
+        key_re = "|".join(re.escape(k) for k in self.keys)
 
         self.editor.bind("<KeyRelease>", self.highlight_all)
 
         # --- compile regex once ---
         self.patterns = {
-            "comment": re.compile(r"'.*"),
+            "comment": re.compile(r"'.*"),          # comentario: desde ' hasta fin de línea
             "string": re.compile(r'".*?"'),
-            "keyword": re.compile(rf"\b({'|'.join(self.keywords)})\b"),
+            "keyword": re.compile(rf"\b({kw_re})\b", re.IGNORECASE),  # BASIC no distingue mayúsculas
             "number": re.compile(r"\b\d+\b"),
             "symbol": re.compile(r"[+\-*/=(){}\[\];:,<>$.]"),
-            "key": re.compile(rf"\b({'|'.join(self.keys)})\b")
+            "key": re.compile(rf"\b({key_re})\b", re.IGNORECASE)
         }
 
         # --- styles ---
@@ -177,7 +187,8 @@ class CodeHighlighter:
 
     def convert(self):
 
-        html = f"<pre>{self.text_to_html()}</pre>"
+        # <pre><code> bien anidado (antes se cerraba </pre></code> al revés en la web)
+        html = f"<pre><code>{self.text_to_html()}</code></pre>"
 
         self.output.delete("1.0","end")
         self.output.insert("1.0", html)

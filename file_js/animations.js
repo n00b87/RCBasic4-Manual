@@ -34,7 +34,10 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
-  if (reduce) return;
+  if (reduce) {
+    document.documentElement.classList.add("no-anim");
+    return;
+  }
 
   // ---------- Aparición al hacer scroll ----------
   // Los elementos a animar están listados en theme-anim.css (html.js ... :is(...)).
